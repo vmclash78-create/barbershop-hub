@@ -1,24 +1,87 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
-
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
+    
+    <!-- SEO Meta Tags -->
+    <title>BARBERSHOP | Barbearia Premium em São Paulo - Cortes e Barba</title>
+    <meta name="description" content="Barbearia premium em São Paulo. Cortes masculinos modernos, barba impecável e ambiente exclusivo. Agende online seu horário. Atendimento de segunda a sábado." />
+    <meta name="keywords" content="barbearia, barbershop, corte masculino, barba, são paulo, barbearia premium, agendamento online" />
+    <meta name="author" content="BARBERSHOP" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:url" content="https://barbershop.com.br/" />
+    <meta property="og:title" content="BARBERSHOP | Barbearia Premium em São Paulo" />
+    <meta property="og:description" content="Cortes masculinos modernos, barba impecável e ambiente exclusivo. Agende online seu horário." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://barbershop.com.br/" />
+    <meta property="twitter:title" content="BARBERSHOP | Barbearia Premium em São Paulo" />
+    <meta property="twitter:description" content="Cortes masculinos modernos, barba impecável e ambiente exclusivo. Agende online seu horário." />
+    <meta property="twitter:image" content="/og-image.jpg" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://barbershop.com.br/" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0a0a0a" />
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BarberShop",
+      "name": "BARBERSHOP",
+      "description": "Barbearia premium em São Paulo com cortes masculinos modernos, barba impecável e ambiente exclusivo.",
+      "url": "https://barbershop.com.br",
+      "telephone": "+55-11-99999-9999",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Exemplo, 123",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "postalCode": "01310-100",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.5614,
+        "longitude": -46.6558
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "priceRange": "$$",
+      "image": "https://barbershop.com.br/og-image.jpg",
+      "sameAs": [
+        "https://instagram.com/barbershop",
+        "https://facebook.com/barbershop"
+      ]
+    }
+    </script>
   </head>
-
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
