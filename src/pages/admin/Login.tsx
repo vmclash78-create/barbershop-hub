@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
-import { Lock, User } from "lucide-react";
+import { Lock, User, Scissors } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function AdminLogin() {
@@ -40,12 +40,8 @@ export default function AdminLogin() {
         <div className="glass rounded-sm p-8">
           {/* Logo */}
           <div className="text-center mb-8">
-            <div className="mx-auto mb-5 flex h-10 items-end justify-center gap-[4px]" aria-hidden="true">
-              <span className="block w-[3px] h-3 bg-[hsl(var(--violet))]" />
-              <span className="block w-[3px] h-5 bg-[hsl(var(--cyan-line))]" />
-              <span className="block w-[3px] h-8 bg-[hsl(var(--sodium))]" />
-              <span className="block w-[3px] h-8 bg-[hsl(var(--sodium))]/60" />
-              <span className="block w-[3px] h-4 bg-[hsl(var(--red-line))]" />
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center border border-primary/50 bg-primary/10">
+              <Scissors className="h-7 w-7 text-primary" aria-hidden="true" />
             </div>
             <h1 className="font-display text-3xl font-medium tracking-[0.28em]">BARBERSHOP</h1>
             <p className="text-muted-foreground text-sm mt-2">Painel administrativo</p>

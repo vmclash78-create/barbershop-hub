@@ -7,7 +7,6 @@ export function CTASection() {
     <section className="border-t border-border py-24">
       <div className="container mx-auto">
         <div className="relative border border-border bg-card px-6 py-14 sm:px-12">
-          <span className="absolute left-0 top-0 h-full w-[3px] bg-primary" aria-hidden="true" />
           <div className="flex flex-wrap items-end justify-between gap-10">
             <div>
               <h2 className="font-display text-4xl font-medium uppercase leading-[1.02] tracking-[0.02em] text-foreground sm:text-5xl">
@@ -16,18 +15,18 @@ export function CTASection() {
                 <span className="text-primary">renovar o corte</span>?
               </h2>
               <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-                Escolha um horário livre na régua, pague no PIX ou no local
+                Escolha um horário livre, pague no PIX ou no local
                 e receba a confirmação no WhatsApp.
               </p>
             </div>
-            <div className="flex flex-col gap-4 sm:flex-row">
-              <Button variant="hero" size="xl" asChild>
+            <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+              <Button variant="hero" size="xl" className="w-full sm:w-auto" asChild>
                 <Link to="/agendar" className="flex items-center gap-3">
                   Agendar agora
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </Button>
-              <Button variant="outline" size="xl" asChild>
+              <Button variant="outline" size="xl" className="w-full sm:w-auto" asChild>
                 <a
                   href="https://wa.me/5511999999999"
                   target="_blank"

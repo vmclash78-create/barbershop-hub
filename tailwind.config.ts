@@ -63,21 +63,21 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
         gold: {
-          DEFAULT: "hsl(47 92% 54%)",
-          foreground: "hsl(240 6% 9%)",
+          DEFAULT: "hsl(265 85% 60%)",
+          foreground: "hsl(0 0% 100%)",
         },
         purple: {
-          DEFAULT: "hsl(47 92% 54%)",
-          light: "hsl(47 92% 62%)",
-          dark: "hsl(240 5% 16%)",
+          DEFAULT: "hsl(265 85% 60%)",
+          light: "hsl(265 85% 68%)",
+          dark: "hsl(265 40% 22%)",
         },
         sodium: {
-          DEFAULT: "hsl(47 92% 54%)",
-          foreground: "hsl(240 6% 9%)",
+          DEFAULT: "hsl(265 85% 60%)",
+          foreground: "hsl(0 0% 100%)",
         },
         bone: {
-          DEFAULT: "hsl(45 14% 88%)",
-          dim: "hsl(40 8% 72%)",
+          DEFAULT: "hsl(0 0% 96%)",
+          dim: "hsl(240 9% 74%)",
         },
       },
       borderRadius: {
@@ -127,7 +127,7 @@ export default {
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-        "shimmer": "linear-gradient(90deg, transparent, hsl(47 92% 54% / 0.08), transparent)",
+        "shimmer": "linear-gradient(90deg, transparent, hsl(265 85% 60% / 0.08), transparent)",
       },
     },
   },

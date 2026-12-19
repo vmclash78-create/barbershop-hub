@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Scissors } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -21,13 +21,7 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background">
       <nav className="container mx-auto flex items-center justify-between py-4">
         <Link to="/" className="flex items-center gap-3">
-          <span className="flex h-6 items-end gap-[3px]" aria-hidden="true">
-            <span className="w-[2px] h-2 bg-foreground/40" />
-            <span className="w-[2px] h-3.5 bg-foreground/70" />
-            <span className="w-[3px] h-5 bg-primary" />
-            <span className="w-[3px] h-5 bg-primary/60" />
-            <span className="w-[2px] h-3 bg-foreground/50" />
-          </span>
+          <Scissors className="h-6 w-6 text-primary" aria-hidden="true" />
           <span className="font-display text-2xl font-medium tracking-[0.28em] text-foreground">
             BARBERSHOP
           </span>
@@ -46,10 +40,6 @@ export function Header() {
                   active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className={cn("w-[2px] transition-all", active ? "h-4 bg-primary" : "h-2 bg-foreground/25")}
-                />
                 {item.name}
               </Link>
             );
@@ -91,7 +81,6 @@ export function Header() {
                       active ? "text-foreground" : "text-muted-foreground"
                     )}
                   >
-                    <span aria-hidden="true" className={cn("w-[2px]", active ? "h-4 bg-primary" : "h-2 bg-foreground/25")} />
                     {item.name}
                   </Link>
                 );

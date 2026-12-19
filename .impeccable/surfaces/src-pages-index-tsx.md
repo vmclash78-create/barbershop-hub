@@ -2,27 +2,26 @@
 version: 1
 slug: "src-pages-index-tsx"
 primary_target: "src/pages/Index.tsx"
-related_targets: ["src/pages/Agendar.tsx","src/pages/admin/Dashboard.tsx"]
+related_targets: ["src/pages/Servicos.tsx","src/pages/Agendar.tsx","src/pages/admin/Dashboard.tsx"]
 ---
 
-# Surface brief — Home (primary), whole public site + admin inherit
+# Surface brief — Home (primary), whole site + admin inherit Dark Premium
 
-Scope: `/` hero is the thesis surface; Servicos, Galeria, Sobre, Contato, Agendar, Privacidade, admin Login/Dashboard inherit the same world. Visitor mode: Persuade on public pages, Operate on /agendar and /admin.
-Audience/job: client on a phone books a cut in under a minute; barber scans the day between cuts. Action: reserve a time slot. Proof: live-looking day rail with free/busy states, services with price+duration on their labels, PIX faithfully labelled.
+Scope: `/` hero is the thesis surface; Servicos/Agendar/admin inherit the same Dark Premium tokens. Visitor mode: Persuade on public pages, Operate on /agendar and /admin.
+Audience/job: mobile client books in under a minute; services seen as photo cards with price + duration + Agendar. This direction REPLACES the Trilho Espectral world entirely at the owner's explicit request.
 
 ## Direction contract
 
-THESIS: The barbershop day is one calibrated rail. Every surface registers against that rail — navigation ticks, section headings, time slots — and refuses the category default of a centered photo hero with floating glass cards.
+THESIS: A premium dark barbershop that sells presence and craft through photography — immersive photo hero, services as photo cards — refusing the previous calibrated-rail system, glass cards, and any schedule-mechanics decoration on the first screen.
 
-OWN-WORLD: Procedural banded charcoal continuum ground; bone legends on flat ash plates; colour survives only as 1px emission hairlines (sodium 589 doubled = the chosen/live state, other wavelengths as tiny page ticks). One condensed grotesque ranked by tracking and ink, mono for numerals/times. Rectangular hairline buttons with a small coloured tick at the left edge; active state is a dashed inner line, never a fill change alone.
+OWN-WORLD: Graphite black ground (#0B0B0F), bone-white readable text, neon purple (#8B5CF6) as the single accent in solid buttons, small rules and price emphasis. Archivo Narrow condensed uppercase display ranked by size; Archivo body; JetBrains Mono only for prices/times. Photo cards with dark bottom scrims for legibility; flat charcoal plates elsewhere; rectangular buttons, purple solid primary.
 
-STORY: Visitor reads the whole day at a glance on the rail, sees the next free slot in the readout, believes this is a real own-system (not a WhatsApp queue), and reserves from the rail. Barber sees the same rail as his day list.
+STORY: Visitor instantly reads premium craft and the offer, sees the three hero services with photo, price and duration, and books with one thumb tap. The barber's day stays operational and calm in the same palette.
 
-FIRST VIEWPORT: Hairline top nav (logo left, links center, outline AGENDAR right). Left: kicker, monumental condensed headline "o dia num trilho só." with sodium word, short paragraph. Right: mono readout "PRÓXIMO SLOT LIVRE 14:00". Bottom third: one off-centre calibrated rail spanning the measure with time ticks — full-height = free, short grey = busy, doubled sodium = next/chosen — labels under every tick. Sodium solid CTA "RESERVAR 14:00" anchored under the rail, secondary hairline button beside it.
+FIRST VIEWPORT: Full-bleed immersive barbershop photograph, darkened with a bottom scrim. Bottom-left over the photo: monumental uppercase headline "O CORTE QUE DEFINE SUA PRESENÇA" (PRESENÇA in neon purple), one clear subtitle line, then a prominent full-width-on-mobile purple CTA "AGENDAR HORÁRIO" with a hairline secondary "Ver serviços" beside/below it. Nothing else competes in the fold.
 
-FORM: challenger world operate-c-emission-line-rail, chosen by the user after two re-rolls (steer: clean and modern); seed:22a588747052e763
+FORM: direction pinned whole by the owner, no roll: seed: none (pinned) — "Fundo preto grafite (#0B0B0F / hsl(240 10% 4%)) com acentos em roxo neon (#8B5CF6 / hsl(265 85% 60%))"; "Remova qualquer gráfico de trilho ou régua. Adicione um visual imersivo de barbearia com headline forte (\"O CORTE QUE DEFINE SUA PRESENÇA\"), subtítulo claro e botão de agendamento em destaque"; "Cards com imagens de referência (Corte degradê, Barba com toalha quente, Combo VIP), preços em R$, tempo de duração e botão \"Agendar\""; "Mobile first: Layout fluido e limpo para quem acessa pelo celular."
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Unresolved: real business data (name/address/WhatsApp) is demo content by design (white-label); generated imagery deferred — the rail world needs no photography to carry the hero.
-Legacy classes to retire everywhere: purple/gold gradients, glow blurs, glassmorphism, Bebas display.
+Assets: hero photo pre-existing in repo (src/assets/hero-barbershop.jpg, provenance embedded); service photos sourced from Pexels free license with photographer credit embedded (Rahib Hamidov 18503633, Alex Urezkov 9992819, Gustavo Fring 7447152). AI image generation requested but unavailable (empty balance) — disclosed to owner at finish.

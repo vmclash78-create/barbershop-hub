@@ -11,14 +11,14 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-foreground/40 bg-transparent text-foreground hover:border-foreground hover:bg-foreground/5 before:absolute before:left-0 before:top-0 before:h-full before:w-[3px] before:bg-primary",
+        outline: "border border-foreground/40 bg-transparent text-foreground hover:border-foreground hover:bg-foreground/5",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-muted hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         hero: "bg-primary text-primary-foreground font-display text-lg font-medium tracking-[0.12em] uppercase hover:bg-primary/90",
         gold: "bg-primary text-primary-foreground hover:bg-primary/90",
         glow: "bg-primary text-primary-foreground hover:bg-primary/90",
-        glass: "bg-card text-foreground border border-border hover:border-foreground/50 before:absolute before:left-0 before:top-0 before:h-full before:w-[3px] before:bg-primary",
+        glass: "bg-card text-foreground border border-border hover:border-foreground/50",
       },
       size: {
         default: "h-10 px-4 py-2",

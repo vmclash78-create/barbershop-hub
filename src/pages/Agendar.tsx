@@ -11,9 +11,9 @@ import { format, addDays, startOfWeek, isSameDay, isToday, isBefore } from "date
 import { ptBR } from "date-fns/locale";
 
 const services = [
-  { id: "corte", name: "Corte Masculino", price: 45, duration: 30 },
-  { id: "barba", name: "Barba Completa", price: 35, duration: 25 },
-  { id: "combo", name: "Combo Completo", price: 70, duration: 50 },
+  { id: "corte", name: "Corte Degradê", price: 45, duration: 30 },
+  { id: "barba", name: "Barba com Toalha Quente", price: 35, duration: 25 },
+  { id: "combo", name: "Combo VIP", price: 70, duration: 50 },
   { id: "hidratacao", name: "Hidratação Capilar", price: 40, duration: 20 },
   { id: "pigmentacao", name: "Pigmentação de Barba", price: 50, duration: 30 },
   { id: "infantil", name: "Corte Infantil", price: 35, duration: 25 },
@@ -93,7 +93,7 @@ export default function Agendar() {
                       step > s
                         ? "border-primary bg-primary text-primary-foreground"
                         : step === s
-                        ? "border-primary text-primary [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-5px]"
+                        ? "border-primary bg-primary/10 text-primary"
                         : "border-border bg-card text-muted-foreground"
                     }`}
                   >
@@ -136,7 +136,7 @@ export default function Agendar() {
                       onClick={() => setFormData({ ...formData, servico: service.id })}
                       className={`glass p-4 text-left transition-colors ${
                         formData.servico === service.id
-                          ? "border-primary [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-5px]"
+                          ? "border-primary bg-primary/10"
                           : "hover:border-foreground/40"
                       }`}
                     >
@@ -241,23 +241,13 @@ export default function Agendar() {
                             key={time}
                             onClick={() => setFormData({ ...formData, horario: time })}
                             aria-pressed={selected}
-                            className={`group flex flex-col items-center gap-2 border bg-background px-2 py-3 transition-colors ${
+                            className={`border px-2 py-3.5 transition-colors ${
                               selected
-                                ? "border-primary [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-5px]"
-                                : "border-border hover:border-foreground/50"
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : "border-border bg-card text-foreground hover:border-primary/60"
                             }`}
                           >
-                            <span className="flex h-5 items-end gap-[5px]" aria-hidden="true">
-                              {selected ? (
-                                <>
-                                  <span className="block w-[2px] h-5 bg-primary" />
-                                  <span className="block w-[2px] h-5 bg-primary" />
-                                </>
-                              ) : (
-                                <span className="block w-[2px] h-5 bg-foreground/50 transition-colors group-hover:bg-foreground/80" />
-                              )}
-                            </span>
-                            <span className={`font-mono text-sm tabular-nums ${selected ? "font-bold text-primary" : "font-medium text-foreground"}`}>
+                            <span className={`font-mono text-sm tabular-nums ${selected ? "font-bold" : "font-medium"}`}>
                               {time}
                             </span>
                           </button>
@@ -387,7 +377,7 @@ export default function Agendar() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="text-center space-y-6"
               >
-                <div className="mx-auto flex h-20 w-20 items-center justify-center border border-primary bg-primary/10 [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-6px]">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center border border-primary bg-primary/10">
                   <Check className="h-10 w-10 text-primary" />
                 </div>
                 

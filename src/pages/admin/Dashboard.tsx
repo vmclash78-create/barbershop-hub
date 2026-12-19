@@ -20,26 +20,20 @@ import { ptBR } from "date-fns/locale";
 
 // Mock data
 const mockAppointments = [
-  { id: 1, nome: "Carlos Silva", servico: "Corte Masculino", horario: "09:00", status: "confirmado", pagamento: "pago", valor: 45 },
-  { id: 2, nome: "Rafael Santos", servico: "Combo Completo", horario: "10:00", status: "pendente", pagamento: "pendente", valor: 70 },
-  { id: 3, nome: "Bruno Costa", servico: "Barba Completa", horario: "11:30", status: "confirmado", pagamento: "local", valor: 35 },
-  { id: 4, nome: "Lucas Oliveira", servico: "Corte Masculino", horario: "14:00", status: "pendente", pagamento: "pendente", valor: 45 },
-  { id: 5, nome: "Pedro Almeida", servico: "Combo Completo", horario: "15:30", status: "confirmado", pagamento: "pago", valor: 70 },
+  { id: 1, nome: "Carlos Silva", servico: "Corte Degradê", horario: "09:00", status: "confirmado", pagamento: "pago", valor: 45 },
+  { id: 2, nome: "Rafael Santos", servico: "Combo VIP", horario: "10:00", status: "pendente", pagamento: "pendente", valor: 70 },
+  { id: 3, nome: "Bruno Costa", servico: "Barba com Toalha Quente", horario: "11:30", status: "confirmado", pagamento: "local", valor: 35 },
+  { id: 4, nome: "Lucas Oliveira", servico: "Corte Degradê", horario: "14:00", status: "pendente", pagamento: "pendente", valor: 45 },
+  { id: 5, nome: "Pedro Almeida", servico: "Combo VIP", horario: "15:30", status: "confirmado", pagamento: "pago", valor: 70 },
 ];
 
 const stats = [
-  { label: "Agendamentos hoje", value: "5", change: "+2 vs ontem", line: "bg-[hsl(var(--cyan-line))]" },
-  { label: "Faturamento hoje", value: "R$ 265", change: "+15% vs ontem", line: "bg-[hsl(var(--green-line))]" },
-  { label: "Clientes ativos", value: "48", change: "+5 vs ontem", line: "bg-[hsl(var(--violet))]" },
-  { label: "Taxa de confirmação", value: "92%", change: "+3% vs ontem", line: "bg-[hsl(var(--sodium))]" },
+  { label: "Agendamentos hoje", value: "5", change: "+2 vs ontem", line: "bg-primary" },
+  { label: "Faturamento hoje", value: "R$ 265", change: "+15% vs ontem", line: "bg-foreground/70" },
+  { label: "Clientes ativos", value: "48", change: "+5 vs ontem", line: "bg-primary/50" },
+  { label: "Taxa de confirmação", value: "92%", change: "+3% vs ontem", line: "bg-primary" },
 ];
 
-function appointmentLeft(horario: string) {
-  const [h, m] = horario.split(":").map(Number);
-  const minutes = h * 60 + m;
-  const pct = ((minutes - 9 * 60) / (17 * 60 - 9 * 60)) * 100;
-  return Math.min(97, Math.max(3, pct));
-}
 
 export default function AdminDashboard() {
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -51,20 +45,14 @@ export default function AdminDashboard() {
       {/* Sidebar */}
       <aside className="fixed left-0 top-0 bottom-0 w-64 bg-card border-r border-border p-4 hidden lg:block">
         <div className="mb-8 flex items-center gap-3">
-          <span className="flex h-5 items-end gap-[3px]" aria-hidden="true">
-            <span className="w-[2px] h-2 bg-foreground/40" />
-            <span className="w-[2px] h-3.5 bg-foreground/70" />
-            <span className="w-[3px] h-5 bg-primary" />
-            <span className="w-[3px] h-5 bg-primary/60" />
-            <span className="w-[2px] h-3 bg-foreground/50" />
-          </span>
+          <Scissors className="h-6 w-6 text-primary" aria-hidden="true" />
           <span className="font-display text-xl font-medium tracking-[0.24em]">BARBERSHOP</span>
         </div>
 
         <nav className="space-y-2">
           <Link
             to="/admin/dashboard"
-            className="relative flex items-center gap-3 border border-border bg-secondary px-4 py-3 text-foreground [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-5px]"
+            className="relative flex items-center gap-3 border border-primary bg-secondary px-4 py-3 text-foreground"
           >
             <Calendar className="h-5 w-5 text-primary" />
             Agenda
@@ -181,41 +169,7 @@ export default function AdminDashboard() {
             </Button>
           </div>
 
-          {/* The barber's day on the rail: bone tick = confirmed, doubled sodium = pending */}
-          <div className="mb-8 border-b border-border pb-2">
-            <div className="mb-5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              <span>O dia — 09:00 às 17:00</span>
-              <span className="hidden sm:inline">duplo sódio = pendente</span>
-            </div>
-            <div className="relative h-20" role="img" aria-label="Régua do dia com os agendamentos marcados pelos horários. Pendentes em linha dupla amarela.">
-              <div className="absolute inset-x-0 bottom-7 h-px bg-foreground/30" aria-hidden="true" />
-              {mockAppointments.map((apt) => (
-                <div
-                  key={apt.id}
-                  className="absolute bottom-7 flex -translate-x-1/2 flex-col items-center"
-                  style={{ left: `${appointmentLeft(apt.horario)}%` }}
-                >
-                  {apt.status === "pendente" ? (
-                    <span className="flex gap-[4px]" aria-hidden="true">
-                      <span className="block h-8 w-[3px] bg-primary" />
-                      <span className="block h-8 w-[3px] bg-primary" />
-                    </span>
-                  ) : (
-                    <span className="block h-8 w-[2px] bg-foreground/80" aria-hidden="true" />
-                  )}
-                  <span
-                    className={`absolute top-full mt-2 font-mono text-[10px] tabular-nums ${
-                      apt.status === "pendente" ? "font-bold text-primary" : "text-muted-foreground"
-                    }`}
-                  >
-                    {apt.horario}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
+<div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border">
@@ -241,7 +195,7 @@ export default function AdminDashboard() {
                           aria-hidden="true"
                           className={`block w-[2px] h-3 ${
                             apt.pagamento === "pago"
-                              ? "bg-[hsl(var(--green-line))]"
+                              ? "bg-primary"
                               : apt.pagamento === "local"
                               ? "bg-foreground/40"
                               : "bg-primary"
@@ -253,7 +207,7 @@ export default function AdminDashboard() {
                     <td className="py-3 px-4">
                       <span className="inline-flex items-center gap-2 border border-border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
                         {apt.status === "confirmado" ? (
-                          <span aria-hidden="true" className="block w-[2px] h-3 bg-[hsl(var(--green-line))]" />
+                          <span aria-hidden="true" className="block w-[2px] h-3 bg-foreground" />
                         ) : (
                           <span aria-hidden="true" className="flex gap-[3px]">
                             <span className="block w-[2px] h-3 bg-primary" />
@@ -266,7 +220,7 @@ export default function AdminDashboard() {
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2">
                         {apt.status === "pendente" && (
-                          <button className="border border-border p-1.5 text-foreground transition-colors hover:border-[hsl(var(--green-line))] hover:text-[hsl(var(--green-line))]" aria-label="Confirmar agendamento">
+                          <button className="border border-border p-1.5 text-foreground transition-colors hover:border-primary hover:text-primary" aria-label="Confirmar agendamento">
                             <Check className="h-4 w-4" />
                           </button>
                         )}

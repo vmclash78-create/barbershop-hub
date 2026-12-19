@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Clock, Instagram, Facebook } from "lucide-react";
+import { MapPin, Phone, Clock, Instagram, Facebook, Scissors } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,13 +9,7 @@ export function Footer() {
           {/* Logo & Description */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-3">
-              <span className="flex h-5 items-end gap-[3px]" aria-hidden="true">
-                <span className="w-[2px] h-2 bg-foreground/40" />
-                <span className="w-[2px] h-3.5 bg-foreground/70" />
-                <span className="w-[3px] h-5 bg-primary" />
-                <span className="w-[3px] h-5 bg-primary/60" />
-                <span className="w-[2px] h-3 bg-foreground/50" />
-              </span>
+              <Scissors className="h-6 w-6 text-primary" aria-hidden="true" />
               <span className="font-display text-xl font-medium tracking-[0.28em]">BARBERSHOP</span>
             </Link>
             <p className="text-muted-foreground text-sm">

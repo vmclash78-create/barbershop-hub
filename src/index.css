@@ -6,91 +6,91 @@
 
 @layer base {
   :root {
-    /* Trilho Espectral — charcoal continuum, bone legends, sodium emission */
-    --background: 240 4% 9%;
-    --foreground: 45 14% 88%;
+    /* Barbearia Dark Premium — graphite black + neon purple */
+    --background: 240 10% 4%;
+    --foreground: 0 0% 96%;
 
-    --card: 240 5% 13%;
-    --card-foreground: 45 14% 88%;
+    --card: 240 12% 8%;
+    --card-foreground: 0 0% 96%;
 
-    --popover: 240 5% 11%;
-    --popover-foreground: 45 14% 88%;
+    --popover: 240 12% 7%;
+    --popover-foreground: 0 0% 96%;
 
-    /* Primary — sodium 589 (the doubled live line) */
-    --primary: 47 92% 54%;
-    --primary-foreground: 240 6% 9%;
+    /* Primary — neon purple #8B5CF6 */
+    --primary: 265 85% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 5% 16%;
-    --secondary-foreground: 45 14% 88%;
+    --secondary: 240 12% 12%;
+    --secondary-foreground: 0 0% 96%;
 
-    --muted: 240 5% 17%;
-    --muted-foreground: 40 8% 72%;
+    --muted: 240 10% 14%;
+    --muted-foreground: 240 9% 74%;
 
-    --accent: 47 92% 54%;
-    --accent-foreground: 240 6% 9%;
+    --accent: 265 85% 68%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 4 72% 58%;
-    --destructive-foreground: 45 14% 92%;
+    --destructive: 350 80% 62%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 240 6% 24%;
-    --input: 240 6% 21%;
-    --ring: 47 92% 54%;
+    --border: 265 15% 19%;
+    --input: 240 12% 15%;
+    --ring: 265 85% 60%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
 
-    /* Emission wavelengths (hairlines only) */
-    --sodium: 47 92% 54%;
-    --violet: 265 80% 72%;
-    --indigo: 230 65% 74%;
-    --cyan-line: 198 85% 62%;
-    --green-line: 140 60% 58%;
-    --orange-line: 32 90% 58%;
-    --red-line: 4 75% 62%;
+    /* Legacy emission tokens remapped to the Dark Premium accent scale */
+    --sodium: 265 85% 60%;
+    --violet: 265 85% 68%;
+    --indigo: 240 12% 55%;
+    --cyan-line: 265 85% 60%;
+    --green-line: 150 65% 55%;
+    --orange-line: 265 85% 72%;
+    --red-line: 350 80% 62%;
 
-    --glow-primary: 47 92% 54%;
-    --glow-accent: 47 92% 54%;
-    --gradient-dark: linear-gradient(180deg, hsl(240 4% 9%) 0%, hsl(240 5% 13%) 100%);
-    --gradient-purple: hsl(47 92% 54%);
-    --gradient-gold: hsl(47 92% 54%);
+    --glow-primary: 265 85% 60%;
+    --glow-accent: 265 85% 68%;
+    --gradient-dark: linear-gradient(180deg, hsl(240 10% 4%) 0%, hsl(240 12% 8%) 100%);
+    --gradient-purple: hsl(265 85% 60%);
+    --gradient-gold: hsl(265 85% 60%);
 
-    --sidebar-background: 240 5% 11%;
-    --sidebar-foreground: 45 14% 86%;
-    --sidebar-primary: 47 92% 54%;
-    --sidebar-primary-foreground: 240 6% 9%;
-    --sidebar-accent: 240 5% 16%;
-    --sidebar-accent-foreground: 45 14% 88%;
-    --sidebar-border: 240 6% 24%;
-    --sidebar-ring: 47 92% 54%;
+    --sidebar-background: 240 12% 6%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 265 85% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 12% 12%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 265 15% 19%;
+    --sidebar-ring: 265 85% 60%;
   }
 
   .dark {
-    --background: 240 4% 9%;
-    --foreground: 45 14% 88%;
-    --card: 240 5% 13%;
-    --card-foreground: 45 14% 88%;
-    --popover: 240 5% 11%;
-    --popover-foreground: 45 14% 88%;
-    --primary: 47 92% 54%;
-    --primary-foreground: 240 6% 9%;
-    --secondary: 240 5% 16%;
-    --secondary-foreground: 45 14% 88%;
-    --muted: 240 5% 17%;
-    --muted-foreground: 40 8% 72%;
-    --accent: 47 92% 54%;
-    --accent-foreground: 240 6% 9%;
-    --destructive: 4 72% 58%;
-    --destructive-foreground: 45 14% 92%;
-    --border: 240 6% 24%;
-    --input: 240 6% 21%;
-    --ring: 47 92% 54%;
-    --sidebar-background: 240 5% 11%;
-    --sidebar-foreground: 45 14% 86%;
-    --sidebar-primary: 47 92% 54%;
-    --sidebar-primary-foreground: 240 6% 9%;
-    --sidebar-accent: 240 5% 16%;
-    --sidebar-accent-foreground: 45 14% 88%;
-    --sidebar-border: 240 6% 24%;
-    --sidebar-ring: 47 92% 54%;
+    --background: 240 10% 4%;
+    --foreground: 0 0% 96%;
+    --card: 240 12% 8%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 12% 7%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 265 85% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 12% 12%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 10% 14%;
+    --muted-foreground: 240 9% 74%;
+    --accent: 265 85% 68%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 350 80% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 265 15% 19%;
+    --input: 240 12% 15%;
+    --ring: 265 85% 60%;
+    --sidebar-background: 240 12% 6%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 265 85% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 12% 12%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 265 15% 19%;
+    --sidebar-ring: 265 85% 60%;
   }
 }
 
@@ -102,15 +102,16 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Archivo', sans-serif;
-    /* procedural charcoal continuum: fine horizontal banding */
-    background-color: hsl(240 4% 9%);
-    background-image: repeating-linear-gradient(
-      180deg,
-      hsl(240 4% 10%) 0px,
-      hsl(240 4% 10%) 3px,
-      hsl(240 4% 8%) 3px,
-      hsl(240 4% 8%) 6px
-    );
+    background-color: hsl(240 10% 4%);
+    background-image:
+      radial-gradient(1100px 520px at 85% -10%, hsl(265 85% 60% / 0.10), transparent 60%),
+      repeating-linear-gradient(
+        180deg,
+        hsl(240 10% 5%) 0px,
+        hsl(240 10% 5%) 3px,
+        hsl(240 10% 4%) 3px,
+        hsl(240 10% 4%) 6px
+      );
     background-attachment: fixed;
   }
 
@@ -136,12 +137,11 @@
 }
 
 @layer components {
-  /* Flat ash plate — replaces the old glass utility everywhere */
+  /* Flat graphite plate — replaces the old glass utility everywhere */
   .glass {
     @apply bg-card border border-border;
   }
 
-  /* Legacy glow/gradient utilities remapped to flat sodium/bone */
   .glow-purple,
   .glow-gold {
     box-shadow: none;
@@ -152,44 +152,26 @@
     color: hsl(var(--primary));
   }
 
-  /* Hairline divider registered on the rail */
   .section-divider {
     @apply h-px w-full bg-border;
   }
 
-  /* The calibrated rail: one horizontal hairline everything registers on */
-  .rail-line {
-    @apply relative h-px w-full bg-foreground/30;
-  }
-
-  /* Slot tick states — height, dash and doubling carry the state, not hue */
-  .tick-free {
-    @apply w-[2px] bg-foreground/80;
-  }
-  .tick-busy {
-    @apply w-[2px] bg-foreground/30;
-  }
-  .tick-next {
-    @apply w-[3px] bg-primary;
-  }
-
-  /* Custom scrollbar — hairline bone on charcoal */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(240 4% 9%);
+    background: hsl(240 10% 4%);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(240 6% 30%);
-    border: 3px solid hsl(240 4% 9%);
+    background: hsl(265 20% 28%);
+    border: 3px solid hsl(240 10% 4%);
     border-radius: 6px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.7);
+    background: hsl(var(--primary) / 0.8);
   }
 }
 
@@ -200,23 +182,6 @@
 
   .animate-pulse-glow {
     animation: none;
-  }
-
-  /* Rail landing: the chosen line slides in and settles with one overshoot */
-  .rail-land {
-    transform-origin: bottom;
-    animation: rail-land 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  @keyframes rail-land {
-    from { transform: scaleY(0); }
-    to { transform: scaleY(1); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .rail-land {
-      animation: none;
-    }
   }
 
   .animate-slide-up {
