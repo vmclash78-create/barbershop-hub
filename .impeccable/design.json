@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "title": "Design System: Barbershop Hub — Trilho Espectral",
+  "seededFrom": {
+    "world": "operate-c-emission-line-rail",
+    "seed": "22a588747052e763"
+  },
+  "extensions": {
+    "colorMeta": {
+      "charcoal-continuum": { "role": "neutral", "displayName": "Charcoal Continuum", "canonical": "hsl(240 4% 9%)", "tonalRamp": ["hsl(240 5% 6%)", "hsl(240 4% 9%)", "hsl(240 5% 13%)", "hsl(240 5% 17%)", "hsl(240 5% 22%)", "hsl(240 5% 28%)", "hsl(240 5% 35%)", "hsl(240 4% 44%)"] },
+      "charcoal-band-light": { "role": "neutral", "displayName": "Charcoal Band Light", "canonical": "hsl(240 4% 10%)", "tonalRamp": ["hsl(240 4% 7%)", "hsl(240 4% 10%)", "hsl(240 4% 14%)", "hsl(240 4% 19%)", "hsl(240 5% 24%)", "hsl(240 5% 30%)", "hsl(240 5% 37%)", "hsl(240 4% 46%)"] },
+      "charcoal-band-dark": { "role": "neutral", "displayName": "Charcoal Band Dark", "canonical": "hsl(240 4% 8%)", "tonalRamp": ["hsl(240 4% 5%)", "hsl(240 4% 8%)", "hsl(240 4% 12%)", "hsl(240 4% 16%)", "hsl(240 5% 21%)", "hsl(240 5% 27%)", "hsl(240 5% 34%)", "hsl(240 4% 43%)"] },
+      "ash-plate": { "role": "neutral", "displayName": "Ash Plate", "canonical": "hsl(240 5% 13%)", "tonalRamp": ["hsl(240 5% 8%)", "hsl(240 5% 11%)", "hsl(240 5% 13%)", "hsl(240 5% 16%)", "hsl(240 5% 20%)", "hsl(240 5% 25%)", "hsl(240 5% 32%)", "hsl(240 5% 40%)"] },
+      "ash-deep": { "role": "neutral", "displayName": "Ash Deep", "canonical": "hsl(240 5% 11%)", "tonalRamp": ["hsl(240 5% 7%)", "hsl(240 5% 9%)", "hsl(240 5% 11%)", "hsl(240 5% 14%)", "hsl(240 5% 18%)", "hsl(240 5% 23%)", "hsl(240 5% 30%)", "hsl(240 5% 38%)"] },
+      "ash-secondary": { "role": "neutral", "displayName": "Ash Secondary", "canonical": "hsl(240 5% 16%)", "tonalRamp": ["hsl(240 5% 10%)", "hsl(240 5% 13%)", "hsl(240 5% 16%)", "hsl(240 5% 20%)", "hsl(240 5% 25%)", "hsl(240 5% 31%)", "hsl(240 5% 39%)", "hsl(240 5% 48%)"] },
+      "ash-muted": { "role": "neutral", "displayName": "Ash Muted", "canonical": "hsl(240 5% 17%)", "tonalRamp": ["hsl(240 5% 11%)", "hsl(240 5% 14%)", "hsl(240 5% 17%)", "hsl(240 5% 21%)", "hsl(240 5% 26%)", "hsl(240 5% 33%)", "hsl(240 5% 41%)", "hsl(240 5% 50%)"] },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "hsl(45 14% 88%)", "tonalRamp": ["hsl(45 14% 18%)", "hsl(45 14% 30%)", "hsl(45 14% 44%)", "hsl(45 14% 58%)", "hsl(45 14% 70%)", "hsl(45 14% 80%)", "hsl(45 14% 88%)", "hsl(45 12% 95%)"] },
+      "bone-dim": { "role": "neutral", "displayName": "Bone Dim", "canonical": "hsl(40 8% 72%)", "tonalRamp": ["hsl(40 8% 22%)", "hsl(40 8% 34%)", "hsl(40 8% 46%)", "hsl(40 8% 58%)", "hsl(40 8% 66%)", "hsl(40 8% 72%)", "hsl(40 8% 82%)", "hsl(40 8% 92%)"] },
+      "hairline-border": { "role": "neutral", "displayName": "Hairline Border", "canonical": "hsl(240 6% 24%)", "tonalRamp": ["hsl(240 6% 14%)", "hsl(240 6% 18%)", "hsl(240 6% 21%)", "hsl(240 6% 24%)", "hsl(240 6% 29%)", "hsl(240 6% 35%)", "hsl(240 6% 43%)", "hsl(240 6% 53%)"] },
+      "input-line": { "role": "neutral", "displayName": "Input Line", "canonical": "hsl(240 6% 21%)", "tonalRamp": ["hsl(240 6% 12%)", "hsl(240 6% 16%)", "hsl(240 6% 19%)", "hsl(240 6% 21%)", "hsl(240 6% 26%)", "hsl(240 6% 32%)", "hsl(240 6% 40%)", "hsl(240 6% 50%)"] },
+      "sodium-589": { "role": "primary", "displayName": "Sodium 589", "canonical": "hsl(47 92% 54%)", "tonalRamp": ["hsl(47 80% 16%)", "hsl(47 88% 26%)", "hsl(47 92% 36%)", "hsl(47 92% 45%)", "hsl(47 92% 54%)", "hsl(47 88% 63%)", "hsl(47 76% 74%)", "hsl(47 58% 87%)"] },
+      "sodium-on": { "role": "neutral", "displayName": "Charcoal on Sodium", "canonical": "hsl(240 6% 9%)", "tonalRamp": ["hsl(240 6% 6%)", "hsl(240 6% 9%)", "hsl(240 6% 12%)", "hsl(240 6% 16%)", "hsl(240 6% 21%)", "hsl(240 6% 27%)", "hsl(240 6% 34%)", "hsl(240 6% 43%)"] },
+      "destructive-red": { "role": "tertiary", "displayName": "Destructive Red", "canonical": "hsl(4 72% 58%)", "tonalRamp": ["hsl(4 60% 16%)", "hsl(4 66% 26%)", "hsl(4 70% 38%)", "hsl(4 72% 48%)", "hsl(4 72% 58%)", "hsl(4 68% 66%)", "hsl(4 60% 76%)", "hsl(4 48% 87%)"] },
+      "violet-emission": { "role": "tertiary", "displayName": "Violet Emission", "canonical": "hsl(265 80% 72%)", "tonalRamp": ["hsl(265 60% 18%)", "hsl(265 68% 28%)", "hsl(265 74% 38%)", "hsl(265 78% 50%)", "hsl(265 80% 62%)", "hsl(265 80% 72%)", "hsl(265 72% 82%)", "hsl(265 55% 92%)"] },
+      "indigo-emission": { "role": "tertiary", "displayName": "Indigo Emission", "canonical": "hsl(230 65% 74%)", "tonalRamp": ["hsl(230 50% 18%)", "hsl(230 57% 28%)", "hsl(230 62% 40%)", "hsl(230 65% 52%)", "hsl(230 68% 63%)", "hsl(230 65% 74%)", "hsl(230 58% 84%)", "hsl(230 42% 93%)"] },
+      "cyan-emission": { "role": "tertiary", "displayName": "Cyan Emission", "canonical": "hsl(198 85% 62%)", "tonalRamp": ["hsl(198 65% 18%)", "hsl(198 74% 28%)", "hsl(198 80% 40%)", "hsl(198 84% 52%)", "hsl(198 85% 62%)", "hsl(198 80% 72%)", "hsl(198 68% 83%)", "hsl(198 50% 93%)"] },
+      "green-emission": { "role": "tertiary", "displayName": "Green Emission", "canonical": "hsl(140 60% 58%)", "tonalRamp": ["hsl(140 45% 16%)", "hsl(140 52% 26%)", "hsl(140 56% 38%)", "hsl(140 58% 48%)", "hsl(140 60% 58%)", "hsl(140 58% 68%)", "hsl(140 50% 79%)", "hsl(140 38% 90%)"] },
+      "orange-emission": { "role": "tertiary", "displayName": "Orange Emission", "canonical": "hsl(32 90% 58%)", "tonalRamp": ["hsl(32 70% 18%)", "hsl(32 78% 28%)", "hsl(32 84% 40%)", "hsl(32 88% 50%)", "hsl(32 90% 58%)", "hsl(32 85% 68%)", "hsl(32 72% 79%)", "hsl(32 55% 90%)"] },
+      "red-emission": { "role": "tertiary", "displayName": "Red Emission", "canonical": "hsl(4 75% 62%)", "tonalRamp": ["hsl(4 58% 18%)", "hsl(4 65% 28%)", "hsl(4 70% 40%)", "hsl(4 73% 52%)", "hsl(4 75% 62%)", "hsl(4 70% 72%)", "hsl(4 62% 82%)", "hsl(4 45% 92%)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only, Archivo Narrow 500 uppercase with the sodium word solid." },
+      "headline": { "displayName": "Headline", "purpose": "Inner-page H1s and major section heads." },
+      "title": { "displayName": "Title", "purpose": "Service names, step and card titles, admin page title." },
+      "body": { "displayName": "Body", "purpose": "Archivo prose, descriptions in bone-dim, hero intro capped at max-w-xl." },
+      "label": { "displayName": "Label / Mono", "purpose": "JetBrains Mono tabular data labels: readouts, KPI labels, rail legends, pills, all numerals." }
+    },
+    "shadows": [
+      { "name": "flat-none", "value": "none", "purpose": "Signature surfaces carry no shadow; .glow-* utilities are remapped to box-shadow:none and depth is tonal ash-on-charcoal plus hairline borders." }
+    ],
+    "motion": [
+      { "name": "rail-land", "value": "0.7s cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Signature rail tick landing: scaleY 0->1 anchored at bottom; disabled under prefers-reduced-motion." },
+      { "name": "rail-stagger", "value": "70ms per tick", "purpose": "Hero rail ticks land left-to-right with incremental animation-delay." },
+      { "name": "slide-up", "value": "0.5s ease-out", "purpose": "Restrained content entrance (opacity 0, translateY 20px -> rest)." },
+      { "name": "fade-in", "value": "0.5s ease-out forwards", "purpose": "Generic entrance fade used by stock primitives and page transitions." },
+      { "name": "button-state", "value": "transition-colors 200ms", "purpose": "Button and tick state changes crossfade colour only." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" },
+      { "name": "container-2xl", "value": "1400px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Hero)",
+      "kind": "button",
+      "refersTo": "button-hero",
+      "description": "The AGENDAR/RESERVAR voice: solid sodium, display uppercase, square corners.",
+      "html": "<button class=\"ds-btn-hero\">AGENDAR HORÁRIO</button>",
+      "css": ".ds-btn-hero{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;border:none;border-radius:0;background:hsl(47 92% 54%);color:hsl(240 6% 9%);font-family:'Archivo Narrow',Archivo,sans-serif;font-size:18px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background 0.2s}.ds-btn-hero:hover{background:hsl(47 92% 54% / 0.9)}.ds-btn-hero:focus-visible{outline:2px solid hsl(47 92% 54%);outline-offset:2px}.ds-btn-hero:disabled{opacity:0.5;pointer-events:none}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline secondary button with a full-height 3px sodium tick flush at the left edge.",
+      "html": "<button class=\"ds-btn-outline\"><span class=\"ds-btn-tick\" aria-hidden=\"true\"></span>VER SERVIÇOS</button>",
+      "css": ".ds-btn-outline{position:relative;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:8px 16px 8px 19px;border:1px solid hsl(45 14% 88% / 0.4);border-radius:0;background:transparent;color:hsl(45 14% 88%);font-family:Archivo,sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.2s,border-color 0.2s}.ds-btn-tick{position:absolute;left:0;top:0;height:100%;width:3px;background:hsl(47 92% 54%)}.ds-btn-outline:hover{border-color:hsl(45 14% 88%);background:hsl(45 14% 88% / 0.05)}.ds-btn-outline:focus-visible{outline:2px solid hsl(47 92% 54%);outline-offset:2px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Fixed hairline bar: rising-tick logo cluster, tracked links with leading active tick, hero CTA.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-inner\"><a class=\"ds-logo\" href=\"#/\"><span class=\"ds-logo-ticks\" aria-hidden=\"true\"><i class=\"ds-h8\"></i><i class=\"ds-h14\"></i><i class=\"ds-h20 ds-sodium\"></i><i class=\"ds-h20 ds-sodium60\"></i><i class=\"ds-h12\"></i></span><span class=\"ds-wordmark\">BARBERSHOP</span></a><nav class=\"ds-nav\"><a class=\"ds-link ds-active\" href=\"#/\">Início</a><a class=\"ds-link\" href=\"#/servicos\">Serviços</a><a class=\"ds-link\" href=\"#/galeria\">Galeria</a></nav></div></header>",
+      "css": ".ds-header{position:fixed;top:0;left:0;right:0;z-index:50;background:hsl(240 4% 9%);border-bottom:1px solid hsl(240 6% 24%)}.ds-header-inner{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;padding:16px}.ds-logo{display:flex;align-items:center;gap:12px;text-decoration:none}.ds-logo-ticks{display:flex;height:24px;align-items:flex-end;gap:3px}.ds-logo-ticks i{display:block;width:2px;background:hsl(45 14% 88% / 0.4)}.ds-logo-ticks .ds-h8{height:8px}.ds-logo-ticks .ds-h14{height:14px;background:hsl(45 14% 88% / 0.7)}.ds-logo-ticks .ds-h20{height:20px;width:3px}.ds-logo-ticks .ds-sodium{background:hsl(47 92% 54%)}.ds-logo-ticks .ds-sodium60{background:hsl(47 92% 54% / 0.6)}.ds-logo-ticks .ds-h12{height:12px;background:hsl(45 14% 88% / 0.5)}.ds-wordmark{font-family:'Archivo Narrow',Archivo,sans-serif;font-size:24px;font-weight:500;letter-spacing:0.28em;color:hsl(45 14% 88%)}.ds-nav{display:flex;align-items:center;gap:32px}.ds-link{display:flex;align-items:center;gap:8px;font-family:Archivo,sans-serif;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;color:hsl(40 8% 72%);transition:color 0.2s}.ds-link:before{content:'';display:block;width:2px;height:8px;background:hsl(45 14% 88% / 0.25);transition:height 0.2s,background 0.2s}.ds-link:hover{color:hsl(45 14% 88%)}.ds-link.ds-active{color:hsl(45 14% 88%)}.ds-link.ds-active:before{height:16px;background:hsl(47 92% 54%)}"
+    },
+    {
+      "name": "KPI Plate",
+      "kind": "card",
+      "refersTo": "plate-ash",
+      "description": "Flat ash cell in the gap-px hairline grid: wavelength tick, mono label, mono tabular value.",
+      "html": "<div class=\"ds-kpi\"><p class=\"ds-kpi-label\"><span class=\"ds-kpi-tick\" aria-hidden=\"true\"></span>Faturamento hoje</p><p class=\"ds-kpi-value\">R$ 265</p><p class=\"ds-kpi-change\">+15% vs ontem</p></div>",
+      "css": ".ds-kpi{background:hsl(240 5% 13%);border:1px solid hsl(240 6% 24%);border-radius:0;padding:20px}.ds-kpi-label{display:flex;align-items:center;gap:10px;margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:hsl(40 8% 72%)}.ds-kpi-tick{display:block;width:2px;height:14px;background:hsl(140 60% 58%)}.ds-kpi-value{margin:12px 0 0;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;color:hsl(45 14% 88%)}.ds-kpi-change{margin:8px 0 0;font-family:'JetBrains Mono',monospace;font-size:12px;font-variant-numeric:tabular-nums;color:hsl(40 8% 72%)}"
+    },
+    {
+      "name": "Day Rail",
+      "kind": "custom",
+      "refersTo": "plate-ash",
+      "description": "Signature calibrated rail: tall bone tick = free, short grey tick = busy, doubled sodium = next/chosen.",
+      "html": "<div class=\"ds-rail\" role=\"img\" aria-label=\"Régua do dia: livres altos, ocupados curtos, próximo em sódio duplo às 14 horas\"><div class=\"ds-rail-line\" aria-hidden=\"true\"></div><div class=\"ds-rail-ticks\"><span class=\"ds-tick ds-busy\"><i></i><b>09:00</b></span><span class=\"ds-tick ds-free\"><i></i><b>09:30</b></span><span class=\"ds-tick ds-next\"><span class=\"ds-next-bars\" aria-hidden=\"true\"><i></i><i></i></span><b>14:00</b></span><span class=\"ds-tick ds-busy\"><i></i><b>14:30</b></span><span class=\"ds-tick ds-free\"><i></i><b>16:00</b></span></div></div>",
+      "css": ".ds-rail{position:relative;padding-bottom:32px}.ds-rail-line{position:absolute;left:0;right:0;bottom:32px;height:1px;background:hsl(45 14% 88% / 0.3)}.ds-rail-ticks{display:flex;align-items:flex-end;justify-content:space-between}.ds-tick{display:flex;flex-direction:column;align-items:center;gap:12px;transform-origin:bottom;animation:ds-rail-land 0.7s cubic-bezier(0.22,1,0.36,1) both}@keyframes ds-rail-land{from{transform:scaleY(0)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.ds-tick{animation:none}}.ds-tick i{display:block;width:2px}.ds-tick b{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums;color:hsl(40 8% 72%)}.ds-tick.ds-free i{height:56px;background:hsl(45 14% 88% / 0.8)}.ds-tick.ds-busy i{height:16px;background:hsl(45 14% 88% / 0.3)}.ds-tick.ds-busy b{color:hsl(40 8% 72% / 0.7)}.ds-next-bars{display:flex;align-items:flex-end;gap:5px}.ds-next-bars i{display:block;width:3px;height:72px;background:hsl(47 92% 54%)}.ds-tick.ds-next b{font-weight:700;color:hsl(47 92% 54%)}"
+    },
+    {
+      "name": "Slot Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Booking time slot as a tick instrument; selected = doubled sodium tick, sodium border, dashed inner outline.",
+      "html": "<div class=\"ds-slots\"><button class=\"ds-slot\" aria-pressed=\"false\"><span class=\"ds-slot-tickrun\" aria-hidden=\"true\"><i></i></span><span class=\"ds-slot-time\">09:30</span></button><button class=\"ds-slot ds-selected\" aria-pressed=\"true\"><span class=\"ds-slot-tickrun\" aria-hidden=\"true\"><i></i><i></i></span><span class=\"ds-slot-time\">14:00</span></button></div>",
+      "css": ".ds-slots{display:flex;gap:8px}.ds-slot{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid hsl(240 6% 24%);border-radius:0;background:hsl(240 4% 9%);padding:12px 8px;cursor:pointer;transition:border-color 0.2s}.ds-slot-tickrun{display:flex;height:20px;align-items:flex-end;gap:5px}.ds-slot-tickrun i{display:block;width:2px;height:20px;background:hsl(45 14% 88% / 0.5);transition:background 0.2s}.ds-slot:hover{border-color:hsl(45 14% 88% / 0.5)}.ds-slot:hover .ds-slot-tickrun i{background:hsl(45 14% 88% / 0.8)}.ds-slot-time{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:hsl(45 14% 88%)}.ds-slot.ds-selected{border-color:hsl(47 92% 54%);outline:1px dashed hsl(47 92% 54%);outline-offset:-5px}.ds-slot.ds-selected .ds-slot-tickrun i{background:hsl(47 92% 54%)}.ds-slot.ds-selected .ds-slot-time{font-weight:700;color:hsl(47 92% 54%)}.ds-slot:focus-visible{outline:2px solid hsl(47 92% 54%);outline-offset:2px}"
+    },
+    {
+      "name": "Stepper",
+      "kind": "custom",
+      "refersTo": "button-secondary",
+      "description": "Booking progress squares: done solid sodium, current dashed inner outline, upcoming ash.",
+      "html": "<div class=\"ds-steps\"><span class=\"ds-step ds-done\">✓</span><span class=\"ds-connector ds-done-line\"></span><span class=\"ds-step ds-current\">2</span><span class=\"ds-connector\"></span><span class=\"ds-step\">3</span><span class=\"ds-connector\"></span><span class=\"ds-step\">4</span></div>",
+      "css": ".ds-steps{display:flex;align-items:center;justify-content:center;gap:8px;font-family:'JetBrains Mono',monospace}.ds-step{display:flex;height:40px;width:40px;align-items:center;justify-content:center;border:1px solid hsl(240 6% 24%);border-radius:0;background:hsl(240 5% 13%);color:hsl(40 8% 72%);font-size:16px;font-variant-numeric:tabular-nums;transition:background 0.2s,border-color 0.2s,color 0.2s}.ds-step.ds-done{background:hsl(47 92% 54%);border-color:hsl(47 92% 54%);color:hsl(240 6% 9%)}.ds-step.ds-current{border-color:hsl(47 92% 54%);background:transparent;color:hsl(47 92% 54%);outline:1px dashed hsl(47 92% 54%);outline-offset:-5px}.ds-connector{height:1px;width:80px;background:hsl(240 6% 24%)}.ds-connector.ds-done-line{background:hsl(47 92% 54%)}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Square hairline tag led by a state tick: green single = paid/confirmed, doubled sodium = pending.",
+      "html": "<span class=\"ds-pill\"><span class=\"ds-pill-tick ds-tick-green\" aria-hidden=\"true\"></span>Pago</span> <span class=\"ds-pill\"><span class=\"ds-pill-tickrun\" aria-hidden=\"true\"><i></i><i></i></span>Pendente</span> <span class=\"ds-pill\"><span class=\"ds-pill-tick ds-tick-local\" aria-hidden=\"true\"></span>No local</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid hsl(240 6% 24%);border-radius:0;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:hsl(45 14% 88%)}.ds-pill-tick{display:block;width:2px;height:12px}.ds-tick-green{background:hsl(140 60% 58%)}.ds-tick-local{background:hsl(45 14% 88% / 0.4)}.ds-pill-tickrun{display:flex;gap:3px}.ds-pill-tickrun i{display:block;width:2px;height:12px;background:hsl(47 92% 54%)}"
+    },
+    {
+      "name": "Service Wavelength Row",
+      "kind": "card",
+      "refersTo": "plate-ash",
+      "description": "Service listing row: 3px wavelength tick (Corte = cyan), display title, mono price and duration.",
+      "html": "<a class=\"ds-service\" href=\"#/agendar\"><span class=\"ds-service-tick\" aria-hidden=\"true\"></span><span class=\"ds-service-main\"><span class=\"ds-service-title\">Corte Masculino</span><span class=\"ds-service-desc\">Lavagem e finalização inclusas.</span></span><span class=\"ds-service-meta\"><span class=\"ds-service-price\">R$ 45</span><span class=\"ds-service-dur\">30 MIN</span></span><span class=\"ds-service-arrow\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17L17 7M7 7h10v10\"/></svg></span></a>",
+      "css": ".ds-service{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:32px;border-bottom:1px solid hsl(240 6% 24%);padding:28px 16px;text-decoration:none;transition:background 0.2s}.ds-service:hover{background:hsl(240 5% 13%)}.ds-service-tick{display:block;width:3px;height:40px;background:hsl(198 85% 62%);opacity:0.7;transition:opacity 0.2s}.ds-service:hover .ds-service-tick{opacity:1}.ds-service-title{display:block;font-family:'Archivo Narrow',Archivo,sans-serif;font-size:30px;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:hsl(45 14% 88%)}.ds-service-desc{display:block;margin-top:6px;font-family:Archivo,sans-serif;font-size:15px;line-height:1.625;color:hsl(40 8% 72%)}.ds-service-meta{text-align:right}.ds-service-price{display:block;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;color:hsl(45 14% 88%)}.ds-service-dur{display:block;margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;color:hsl(40 8% 72%)}.ds-service-arrow{display:flex;height:44px;width:44px;align-items:center;justify-content:center;border:1px solid hsl(240 6% 24%);color:hsl(40 8% 72%);transition:border-color 0.2s,color 0.2s}.ds-service:hover .ds-service-arrow{border-color:hsl(47 92% 54%);color:hsl(47 92% 54%)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Hairline field on charcoal; booking form overrides fill to ash-muted. Caret and focus ring are sodium.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">WhatsApp *</span><input class=\"ds-input\" type=\"tel\" placeholder=\"(11) 99999-9999\"></label>",
+      "css": ".ds-field{display:block;font-family:Archivo,sans-serif}.ds-field-label{display:block;margin-bottom:8px;font-size:14px;font-weight:500;color:hsl(45 14% 88%)}.ds-input{display:flex;height:40px;width:100%;border:1px solid hsl(240 6% 21%);border-radius:2px;background:hsl(240 4% 9%);padding:8px 12px;font-family:Archivo,sans-serif;font-size:16px;color:hsl(45 14% 88%);caret-color:hsl(47 92% 54%);transition:border-color 0.2s}.ds-input::placeholder{color:hsl(40 8% 72%)}.ds-input:focus-visible{outline:none;border-color:hsl(47 92% 54%);box-shadow:0 0 0 2px hsl(240 4% 9%),0 0 0 4px hsl(47 92% 54%)}.ds-input:disabled{opacity:0.5}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calibrated Day Rail",
+    "overview": "The barbershop day is one calibrated rail, and every surface registers against it. Navigation, section headings, prices, time slots, appointments, and status all sit on the same 1px hairline logic: a tall tick is free or confirmed, a short grey tick is busy or waiting, and a doubled sodium tick is the chosen, next, or pending-live state. The ground is a procedural banded charcoal continuum (src/index.css, 3px light band / 3px dark band, fixed attachment), legends are warm bone on flat ash plates, and colour survives only as emission — sodium for the live line, other wavelengths as tiny 2–3px ticks. Nothing floats, nothing glows, and no surface depends on a photograph to mean anything; the rail itself is the hero and the proof that this is the shop's own system, not a WhatsApp queue.\n\nDensity is low and operational: wide hairline-ruled rows, one readout plate, generous section padding, and a single accent doing all the signalling. Public pages persuade on the same rail that /agendar and the admin dashboard operate on, so the client booking on a phone and the barber scanning the day between cuts read the identical instrument. The world was chosen explicitly against the category and the incumbent defaults: no centred photo hero with floating glass cards, no purple/gold gradients or glow blurs, no Bebas display face. This is demo/white-label status made visual: \"BARBERSHOP\", the slot grid, prices, testimonials, and contact data are a saleable demonstration identity, tokenised in src/index.css and tailwind.config.ts so each client barbershop rebrands by swapping tokens, name, and content — never by rebuilding components.",
+    "keyCharacteristics": [
+      "One horizontal rail (1px foreground/30) that every tick, heading, and slot registers on",
+      "Charcoal continuum ground, bone ink, flat ash plates — tonal depth only, no shadows on signature surfaces",
+      "Sodium 589 is the live/chosen signal; chosen is doubled, never hue alone",
+      "Other wavelengths exist only as 2–3px ticks under a stable service→wavelength map",
+      "Condensed grotesque ranked by tracking and ink; JetBrains Mono tabular numerals for all data",
+      "Square hairline geometry: 0px signature radius under a 4px (0.25rem) token ceiling"
+    ],
+    "rules": [
+      { "name": "The Doubled Sodium Rule", "body": "Chosen, next, or pending-live is two parallel sodium bars (3px hero/dashboard ticks, 2px slot/pill ticks) plus a dashed inner outline on bordered controls — never a fill or hue change alone. Single sodium is reserved for the solid CTA, focus, and the active tick.", "section": "colors" },
+      { "name": "The Hairline-Only Colour Rule", "body": "Non-sodium wavelengths appear only as 2–3px ticks (service rows, KPI plates, login mark, status pills). They never fill a plate, border a whole component, or set heading text.", "section": "colors" },
+      { "name": "The Numerals-in-Mono Rule", "body": "Every price, time, value, and date numeral is JetBrains Mono with tabular-nums — readout 5xl semibold, KPI 3xl semibold, service prices 2xl semibold, slot times text-xs–text-sm. Display and body faces never carry data numerals.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest: no drop shadows, glows, or blur on plates, buttons, rails, or pills. Depth comes from the charcoal→ash tonal steps and the 1px hairline, never from elevation.", "section": "elevation" },
+      { "name": "The Tick Rule", "body": "State is drawn, not coloured: height (tall/short), doubling (single/paired), and dash (solid/dashed inner outline) carry free, busy, chosen, and pending before any hue is consulted.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do register every heading, row, slot, and nav item on the 1px hairline/rail grammar — a border-t row or a tick rising from the line, never a floating card.",
+      "Do mark chosen, next, or pending with doubled sodium (plus the dashed inner outline on bordered controls); single sodium is for the solid CTA, focus ring, and active tick only.",
+      "Do set every price, time, value, and date in JetBrains Mono tabular-nums at the sizes in Typography.",
+      "Do build plates as flat ash on charcoal with 1px hairline borders and square (0px) corners; inputs may use 2px.",
+      "Do use the stable service→wavelength map (Corte cyan, Barba green, Combo sodium, Hidratação violet, Pigmentação orange, Infantil red) as 2–3px ticks only.",
+      "Do swap white-label identity through the tokens in src/index.css / tailwind.config.ts (name, charcoal/bone/sodium values, emission map) and keep demo grids labelled as demonstration.",
+      "Do land rail ticks with .rail-land (0.7s cubic-bezier(0.22, 1, 0.36, 1), bottom-anchored, reduced-motion guarded)."
+    ],
+    "donts": [
+      "Don't add eyebrow/kicker headings above display headlines; shipped surfaces go straight to the H1/H2. Mono micro-labels belong on plates, readouts, and legends as data labels, not as section kickers.",
+      "Don't use gradient text, gradient fills (except the charcoal banding ground), glow shadows, or glassmorphism/blur; legacy class and variant names (.glass, .text-gradient-*, gold/glow buttons) are flat remaps and must not regain their effects.",
+      "Don't use purple/gold brand gradients, glow blurs, or Bebas-style display faces — the retired incumbent identity, explicitly an anti-reference.",
+      "Don't convey selection by fill or hue alone, and don't fill plates or pills with emission wavelengths; state is height, doubling, and dash on a tick.",
+      "Don't round signature components beyond the 4px token ceiling, pill-shape tags, or shadow plates.",
+      "Don't present demo content (slot grids, testimonials, contacts, the provisional BARBERSHOP name) as real business facts, and don't invent new business data to fill the white-label shell."
+    ]
+  }
+}

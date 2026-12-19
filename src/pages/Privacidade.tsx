@@ -21,7 +21,7 @@ export default function Privacidade() {
 
         <section className="py-16">
           <div className="container mx-auto max-w-3xl">
-            <div className="glass rounded-2xl p-8 space-y-6 text-muted-foreground leading-relaxed">
+            <div className="glass rounded-sm p-8 space-y-6 text-muted-foreground leading-relaxed">
               <div>
                 <h2 className="font-display text-2xl text-foreground mb-4">1. COLETA DE DADOS</h2>
                 <p>

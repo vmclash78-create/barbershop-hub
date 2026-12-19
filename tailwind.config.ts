@@ -14,8 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Bebas Neue', 'sans-serif'],
+        sans: ['Archivo', 'sans-serif'],
+        display: ['Archivo Narrow', 'Archivo', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -62,13 +63,21 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
         gold: {
-          DEFAULT: "hsl(45 90% 55%)",
-          foreground: "hsl(0 0% 5%)",
+          DEFAULT: "hsl(47 92% 54%)",
+          foreground: "hsl(240 6% 9%)",
         },
         purple: {
-          DEFAULT: "hsl(270 70% 50%)",
-          light: "hsl(270 70% 60%)",
-          dark: "hsl(270 50% 30%)",
+          DEFAULT: "hsl(47 92% 54%)",
+          light: "hsl(47 92% 62%)",
+          dark: "hsl(240 5% 16%)",
+        },
+        sodium: {
+          DEFAULT: "hsl(47 92% 54%)",
+          foreground: "hsl(240 6% 9%)",
+        },
+        bone: {
+          DEFAULT: "hsl(45 14% 88%)",
+          dim: "hsl(40 8% 72%)",
         },
       },
       borderRadius: {
@@ -118,7 +127,7 @@ export default {
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-        "shimmer": "linear-gradient(90deg, transparent, hsl(270 70% 50% / 0.1), transparent)",
+        "shimmer": "linear-gradient(90deg, transparent, hsl(47 92% 54% / 0.08), transparent)",
       },
     },
   },

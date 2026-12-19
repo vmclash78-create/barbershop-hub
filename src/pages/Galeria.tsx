@@ -38,13 +38,6 @@ export default function Galeria() {
         {/* Page Header */}
         <section className="py-16 bg-card/50">
           <div className="container mx-auto text-center">
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-primary font-medium text-sm tracking-widest uppercase"
-            >
-              Nosso Trabalho
-            </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -95,10 +88,10 @@ export default function Galeria() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.05 }}
-                  className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer glass"
+                  className="group relative aspect-square rounded-sm overflow-hidden cursor-pointer glass"
                   onClick={() => setSelectedImage(image)}
                 >
-                  <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center">
+                  <div className="w-full h-full bg-secondary flex items-center justify-center">
                     <span className="text-muted-foreground text-sm">{image.alt}</span>
                   </div>
                   
@@ -127,7 +120,7 @@ export default function Galeria() {
             >
               <X className="h-8 w-8" />
             </button>
-            <div className="max-w-4xl w-full aspect-square rounded-2xl glass flex items-center justify-center">
+            <div className="max-w-4xl w-full aspect-square rounded-sm glass flex items-center justify-center">
               <span className="text-foreground">{selectedImage.alt}</span>
             </div>
           </motion.div>

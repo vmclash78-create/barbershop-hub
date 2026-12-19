@@ -1,16 +1,22 @@
 import { Link } from "react-router-dom";
-import { Scissors, MapPin, Phone, Clock, Instagram, Facebook } from "lucide-react";
+import { MapPin, Phone, Clock, Instagram, Facebook } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-border">
+    <footer className="border-t border-border bg-card">
       <div className="container mx-auto py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo & Description */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2">
-              <Scissors className="h-6 w-6 text-primary" />
-              <span className="font-display text-xl tracking-wider">BARBERSHOP</span>
+            <Link to="/" className="flex items-center gap-3">
+              <span className="flex h-5 items-end gap-[3px]" aria-hidden="true">
+                <span className="w-[2px] h-2 bg-foreground/40" />
+                <span className="w-[2px] h-3.5 bg-foreground/70" />
+                <span className="w-[3px] h-5 bg-primary" />
+                <span className="w-[3px] h-5 bg-primary/60" />
+                <span className="w-[2px] h-3 bg-foreground/50" />
+              </span>
+              <span className="font-display text-xl font-medium tracking-[0.28em]">BARBERSHOP</span>
             </Link>
             <p className="text-muted-foreground text-sm">
               Tradição e estilo em cada corte. Sua barbearia de confiança desde 2020.

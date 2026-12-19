@@ -1,108 +1,131 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { Calendar, Star, Award } from "lucide-react";
-import heroImage from "@/assets/hero-barbershop.jpg";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type SlotState = "free" | "busy" | "next";
+
+const daySlots: { time: string; state: SlotState; hideOnMobile?: boolean }[] = [
+  { time: "09:00", state: "busy" },
+  { time: "09:30", state: "free", hideOnMobile: true },
+  { time: "10:00", state: "busy" },
+  { time: "11:00", state: "free", hideOnMobile: true },
+  { time: "11:30", state: "busy" },
+  { time: "13:00", state: "free", hideOnMobile: true },
+  { time: "14:00", state: "next" },
+  { time: "14:30", state: "busy" },
+  { time: "15:30", state: "free", hideOnMobile: true },
+  { time: "16:00", state: "free" },
+  { time: "16:30", state: "busy", hideOnMobile: true },
+];
+
+function Tick({ state }: { state: SlotState }) {
+  if (state === "next") {
+    return (
+      <span className="flex items-end gap-[5px]" aria-hidden="true">
+        <span className="block w-[3px] h-[4.5rem] bg-primary" />
+        <span className="block w-[3px] h-[4.5rem] bg-primary" />
+      </span>
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("block w-[2px]", state === "free" ? "h-14 bg-foreground/80" : "h-4 bg-foreground/30")}
+    />
+  );
+}
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img 
-          src={heroImage} 
-          alt="Interior da barbearia premium" 
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/70 to-background" />
-      </div>
-      
-      {/* Decorative elements */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-pulse-glow" />
+    <section className="relative flex min-h-svh flex-col overflow-hidden">
+      <div className="container mx-auto flex flex-1 flex-col justify-between pt-28 pb-10 sm:pt-32">
+        {/* Top: offer + readout */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-8">
+            <h1 className="font-display text-[2.8rem] leading-[0.98] font-medium uppercase tracking-[0.01em] text-foreground sm:text-7xl lg:text-[5.5rem]">
+              O dia num
+              <br />
+              <span className="text-primary">trilho</span> só.
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Corte, barba e combo com preço e duração na etiqueta. Você escolhe o
+              horário na régua do dia, paga no PIX e recebe a confirmação no
+              WhatsApp — sem fila de conversa.
+            </p>
+          </div>
 
-      <div className="container mx-auto relative z-10 pt-20">
-        <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/30 mb-8"
-          >
-            <Star className="h-4 w-4 text-accent" />
-            <span className="text-sm font-medium">Barbearia Premium em São Paulo</span>
-          </motion.div>
-
-          {/* Main Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-display text-5xl sm:text-7xl lg:text-8xl tracking-wider mb-6"
-          >
-            ESTILO E{" "}
-            <span className="text-gradient-purple">TRADIÇÃO</span>
-            <br />
-            EM CADA CORTE
-          </motion.h1>
-
-          {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg sm:text-xl text-muted-foreground max-w-2xl mb-10"
-          >
-            Experiência única em barbearia masculina. Cortes modernos, barba impecável 
-            e ambiente exclusivo para você que valoriza qualidade.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 mb-16"
-          >
-            <Button variant="hero" size="xl" asChild>
-              <Link to="/agendar" className="flex items-center gap-2">
-                <Calendar className="h-5 w-5" />
-                AGENDAR HORÁRIO
-              </Link>
-            </Button>
-            <Button variant="outline" size="xl" asChild>
-              <Link to="/servicos">VER SERVIÇOS</Link>
-            </Button>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="grid grid-cols-3 gap-8 sm:gap-16"
-          >
-            <div className="text-center">
-              <div className="font-display text-4xl sm:text-5xl text-gradient-purple">5+</div>
-              <div className="text-sm text-muted-foreground mt-1">Anos de Experiência</div>
-            </div>
-            <div className="text-center">
-              <div className="font-display text-4xl sm:text-5xl text-gradient-gold">2K+</div>
-              <div className="text-sm text-muted-foreground mt-1">Clientes Satisfeitos</div>
-            </div>
-            <div className="text-center">
-              <div className="font-display text-4xl sm:text-5xl text-gradient-purple">
-                <Award className="h-10 sm:h-12 w-10 sm:w-12 mx-auto text-primary" />
+          <div className="lg:col-span-4 lg:self-start lg:pt-4">
+            <div className="border border-border bg-card p-6">
+              <div className="font-mono text-[11px] font-medium tracking-[0.24em] text-muted-foreground">
+                PRÓXIMO SLOT LIVRE
               </div>
-              <div className="text-sm text-muted-foreground mt-1">Qualidade Premium</div>
+              <div className="mt-3 font-mono text-5xl font-semibold tabular-nums text-foreground">
+                14<span className="text-primary">:</span>00
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                hoje · cadeira 1 · corte masculino, 30 min
+              </p>
+              <p className="mt-4 border-t border-border pt-3 font-mono text-[11px] tracking-[0.14em] text-muted-foreground/80">
+                GRADE DE DEMONSTRAÇÃO
+              </p>
             </div>
-          </motion.div>
+          </div>
+        </div>
+
+        {/* The rail */}
+        <div className="mt-10 sm:mt-14">
+          <div className="relative pb-8" role="img" aria-label="Régua do dia: horários livres em linhas altas, ocupados em linhas curtas, próximo horário livre destacado em amarelo às 14 horas.">
+            <div className="absolute inset-x-0 bottom-8 h-px bg-foreground/30" aria-hidden="true" />
+            <div className="flex items-end justify-between">
+              {daySlots.map((slot, i) => (
+                <div
+                  key={slot.time}
+                  className={cn("rail-land flex flex-col items-center gap-3", slot.hideOnMobile && "hidden md:flex")}
+                  style={{ animationDelay: `${i * 70}ms` }}
+                >
+                  <Tick state={slot.state} />
+                  <span
+                    className={cn(
+                      "font-mono text-xs tabular-nums",
+                      slot.state === "next" ? "font-bold text-primary" : slot.state === "busy" ? "text-muted-foreground/70" : "text-muted-foreground"
+                    )}
+                  >
+                    {slot.time}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
+            <div className="flex flex-row flex-wrap gap-3 sm:gap-4">
+              <Button variant="hero" size="lg" className="h-12 px-6 text-base sm:h-14 sm:px-10 sm:text-lg" asChild>
+                <Link id="hero-reserve" to="/agendar" className="flex items-center gap-3">
+                  Reservar 14:00
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button variant="outline" size="lg" className="h-12 px-6 text-base sm:h-14 sm:px-10 sm:text-lg" asChild>
+                <Link to="/servicos">VER SERVIÇOS</Link>
+              </Button>
+            </div>
+
+            <div className="hidden gap-6 font-mono text-[11px] tracking-[0.12em] text-muted-foreground md:flex" aria-hidden="true">
+              <span className="flex items-center gap-2">
+                <span className="block w-[2px] h-3 bg-foreground/80" /> LIVRE
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="block w-[2px] h-3 bg-foreground/30" /> OCUPADO
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="flex gap-[3px]"><span className="block w-[2px] h-3 bg-primary" /><span className="block w-[2px] h-3 bg-primary" /></span>
+                <span className="text-primary">ESCOLHIDO</span>
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 }

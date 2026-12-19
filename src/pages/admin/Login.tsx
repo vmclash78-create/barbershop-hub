@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
-import { Lock, User, Scissors } from "lucide-react";
+import { Lock, User } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function AdminLogin() {
@@ -31,23 +31,24 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      {/* Background effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
-      
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md"
       >
-        <div className="glass rounded-2xl p-8">
+        <div className="glass rounded-sm p-8">
           {/* Logo */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-              <Scissors className="h-8 w-8 text-primary" />
+            <div className="mx-auto mb-5 flex h-10 items-end justify-center gap-[4px]" aria-hidden="true">
+              <span className="block w-[3px] h-3 bg-[hsl(var(--violet))]" />
+              <span className="block w-[3px] h-5 bg-[hsl(var(--cyan-line))]" />
+              <span className="block w-[3px] h-8 bg-[hsl(var(--sodium))]" />
+              <span className="block w-[3px] h-8 bg-[hsl(var(--sodium))]/60" />
+              <span className="block w-[3px] h-4 bg-[hsl(var(--red-line))]" />
             </div>
-            <h1 className="font-display text-3xl">BARBERSHOP</h1>
-            <p className="text-muted-foreground text-sm mt-1">Painel Administrativo</p>
+            <h1 className="font-display text-3xl font-medium tracking-[0.28em]">BARBERSHOP</h1>
+            <p className="text-muted-foreground text-sm mt-2">Painel administrativo</p>
           </div>
 
           {/* Form */}

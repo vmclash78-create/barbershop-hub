@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
 import {
   Scissors,
   Calendar,
   Users,
   DollarSign,
   Clock,
-  TrendingUp,
   Bell,
   Settings,
   LogOut,
@@ -30,11 +28,18 @@ const mockAppointments = [
 ];
 
 const stats = [
-  { label: "Agendamentos Hoje", value: "5", icon: Calendar, change: "+2" },
-  { label: "Faturamento Hoje", value: "R$ 265", icon: DollarSign, change: "+15%" },
-  { label: "Clientes Ativos", value: "48", icon: Users, change: "+5" },
-  { label: "Taxa de Confirmação", value: "92%", icon: TrendingUp, change: "+3%" },
+  { label: "Agendamentos hoje", value: "5", change: "+2 vs ontem", line: "bg-[hsl(var(--cyan-line))]" },
+  { label: "Faturamento hoje", value: "R$ 265", change: "+15% vs ontem", line: "bg-[hsl(var(--green-line))]" },
+  { label: "Clientes ativos", value: "48", change: "+5 vs ontem", line: "bg-[hsl(var(--violet))]" },
+  { label: "Taxa de confirmação", value: "92%", change: "+3% vs ontem", line: "bg-[hsl(var(--sodium))]" },
 ];
+
+function appointmentLeft(horario: string) {
+  const [h, m] = horario.split(":").map(Number);
+  const minutes = h * 60 + m;
+  const pct = ((minutes - 9 * 60) / (17 * 60 - 9 * 60)) * 100;
+  return Math.min(97, Math.max(3, pct));
+}
 
 export default function AdminDashboard() {
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -45,36 +50,42 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-background">
       {/* Sidebar */}
       <aside className="fixed left-0 top-0 bottom-0 w-64 bg-card border-r border-border p-4 hidden lg:block">
-        <div className="flex items-center gap-2 mb-8">
-          <Scissors className="h-6 w-6 text-primary" />
-          <span className="font-display text-xl">BARBERSHOP</span>
+        <div className="mb-8 flex items-center gap-3">
+          <span className="flex h-5 items-end gap-[3px]" aria-hidden="true">
+            <span className="w-[2px] h-2 bg-foreground/40" />
+            <span className="w-[2px] h-3.5 bg-foreground/70" />
+            <span className="w-[3px] h-5 bg-primary" />
+            <span className="w-[3px] h-5 bg-primary/60" />
+            <span className="w-[2px] h-3 bg-foreground/50" />
+          </span>
+          <span className="font-display text-xl font-medium tracking-[0.24em]">BARBERSHOP</span>
         </div>
 
         <nav className="space-y-2">
           <Link
             to="/admin/dashboard"
-            className="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary"
+            className="relative flex items-center gap-3 border border-border bg-secondary px-4 py-3 text-foreground [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-5px]"
           >
-            <Calendar className="h-5 w-5" />
+            <Calendar className="h-5 w-5 text-primary" />
             Agenda
           </Link>
-          <button className="flex items-center gap-3 px-4 py-3 rounded-lg text-muted-foreground hover:bg-muted w-full text-left">
+          <button className="flex items-center gap-3 px-4 py-3 rounded-sm text-muted-foreground hover:bg-muted w-full text-left">
             <Users className="h-5 w-5" />
             Clientes
           </button>
-          <button className="flex items-center gap-3 px-4 py-3 rounded-lg text-muted-foreground hover:bg-muted w-full text-left">
+          <button className="flex items-center gap-3 px-4 py-3 rounded-sm text-muted-foreground hover:bg-muted w-full text-left">
             <DollarSign className="h-5 w-5" />
             Faturamento
           </button>
-          <button className="flex items-center gap-3 px-4 py-3 rounded-lg text-muted-foreground hover:bg-muted w-full text-left">
+          <button className="flex items-center gap-3 px-4 py-3 rounded-sm text-muted-foreground hover:bg-muted w-full text-left">
             <Scissors className="h-5 w-5" />
             Serviços
           </button>
-          <button className="flex items-center gap-3 px-4 py-3 rounded-lg text-muted-foreground hover:bg-muted w-full text-left">
+          <button className="flex items-center gap-3 px-4 py-3 rounded-sm text-muted-foreground hover:bg-muted w-full text-left">
             <Clock className="h-5 w-5" />
             Horários
           </button>
-          <button className="flex items-center gap-3 px-4 py-3 rounded-lg text-muted-foreground hover:bg-muted w-full text-left">
+          <button className="flex items-center gap-3 px-4 py-3 rounded-sm text-muted-foreground hover:bg-muted w-full text-left">
             <Settings className="h-5 w-5" />
             Configurações
           </button>
@@ -99,43 +110,33 @@ export default function AdminDashboard() {
             <p className="text-muted-foreground">Bem-vindo de volta!</p>
           </div>
           <div className="flex items-center gap-4">
-            <button className="relative p-2 rounded-lg hover:bg-muted">
+            <button className="relative p-2 rounded-sm hover:bg-muted">
               <Bell className="h-5 w-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full" />
+              <span className="absolute top-1 right-1 block h-2 w-2 bg-primary" />
             </button>
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              className="glass rounded-xl p-4"
-            >
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
-                  <p className="font-display text-3xl mt-1">{stat.value}</p>
-                </div>
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <stat.icon className="h-5 w-5 text-primary" />
-                </div>
-              </div>
-              <p className="text-sm text-green-500 mt-2">{stat.change} vs ontem</p>
-            </motion.div>
+        {/* Stats — plates registered on hairline ticks, figures in mono */}
+        <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 mb-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="bg-card p-5">
+              <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                <span className={`block h-3.5 w-[2px] ${stat.line}`} aria-hidden="true" />
+                {stat.label}
+              </p>
+              <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-foreground">{stat.value}</p>
+              <p className="mt-2 font-mono text-xs tabular-nums text-muted-foreground">{stat.change}</p>
+            </div>
           ))}
         </div>
 
         {/* Calendar Row */}
-        <div className="glass rounded-xl p-4 mb-8">
+        <div className="glass rounded-sm p-4 mb-8">
           <div className="flex items-center justify-between mb-4">
             <button
               onClick={() => setWeekStart(addDays(weekStart, -7))}
-              className="p-2 hover:bg-muted rounded-lg"
+              className="p-2 hover:bg-muted rounded-sm"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -144,7 +145,7 @@ export default function AdminDashboard() {
             </span>
             <button
               onClick={() => setWeekStart(addDays(weekStart, 7))}
-              className="p-2 hover:bg-muted rounded-lg"
+              className="p-2 hover:bg-muted rounded-sm"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -154,23 +155,23 @@ export default function AdminDashboard() {
               <button
                 key={day.toISOString()}
                 onClick={() => setSelectedDate(day)}
-                className={`p-3 rounded-lg text-center transition-all ${
+                className={`p-3 rounded-sm text-center transition-all ${
                   format(day, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd")
                     ? "bg-primary text-primary-foreground"
                     : "hover:bg-muted"
                 }`}
               >
-                <div className="text-xs text-muted-foreground">
+                <div className="text-[11px] uppercase tracking-[0.12em] opacity-70">
                   {format(day, "EEE", { locale: ptBR })}
                 </div>
-                <div className="font-display text-lg">{format(day, "d")}</div>
+                <div className="font-mono text-lg font-semibold tabular-nums">{format(day, "d")}</div>
               </button>
             ))}
           </div>
         </div>
 
         {/* Appointments */}
-        <div className="glass rounded-xl p-4">
+        <div className="glass rounded-sm p-4">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-xl">
               AGENDAMENTOS - {format(selectedDate, "dd/MM/yyyy", { locale: ptBR })}
@@ -178,6 +179,40 @@ export default function AdminDashboard() {
             <Button variant="outline" size="sm">
               + Novo Agendamento
             </Button>
+          </div>
+
+          {/* The barber's day on the rail: bone tick = confirmed, doubled sodium = pending */}
+          <div className="mb-8 border-b border-border pb-2">
+            <div className="mb-5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              <span>O dia — 09:00 às 17:00</span>
+              <span className="hidden sm:inline">duplo sódio = pendente</span>
+            </div>
+            <div className="relative h-20" role="img" aria-label="Régua do dia com os agendamentos marcados pelos horários. Pendentes em linha dupla amarela.">
+              <div className="absolute inset-x-0 bottom-7 h-px bg-foreground/30" aria-hidden="true" />
+              {mockAppointments.map((apt) => (
+                <div
+                  key={apt.id}
+                  className="absolute bottom-7 flex -translate-x-1/2 flex-col items-center"
+                  style={{ left: `${appointmentLeft(apt.horario)}%` }}
+                >
+                  {apt.status === "pendente" ? (
+                    <span className="flex gap-[4px]" aria-hidden="true">
+                      <span className="block h-8 w-[3px] bg-primary" />
+                      <span className="block h-8 w-[3px] bg-primary" />
+                    </span>
+                  ) : (
+                    <span className="block h-8 w-[2px] bg-foreground/80" aria-hidden="true" />
+                  )}
+                  <span
+                    className={`absolute top-full mt-2 font-mono text-[10px] tabular-nums ${
+                      apt.status === "pendente" ? "font-bold text-primary" : "text-muted-foreground"
+                    }`}
+                  >
+                    {apt.horario}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="overflow-x-auto">
@@ -196,42 +231,46 @@ export default function AdminDashboard() {
               <tbody>
                 {mockAppointments.map((apt) => (
                   <tr key={apt.id} className="border-b border-border/50 hover:bg-muted/50">
-                    <td className="py-3 px-4 font-display text-lg">{apt.horario}</td>
+                    <td className="py-3 px-4 font-mono text-base font-semibold tabular-nums">{apt.horario}</td>
                     <td className="py-3 px-4">{apt.nome}</td>
                     <td className="py-3 px-4 text-muted-foreground">{apt.servico}</td>
-                    <td className="py-3 px-4 font-medium">R$ {apt.valor}</td>
+                    <td className="py-3 px-4 font-mono font-medium tabular-nums">R$ {apt.valor}</td>
                     <td className="py-3 px-4">
-                      <span
-                        className={`px-2 py-1 rounded-full text-xs ${
-                          apt.pagamento === "pago"
-                            ? "bg-green-500/20 text-green-500"
-                            : apt.pagamento === "local"
-                            ? "bg-blue-500/20 text-blue-500"
-                            : "bg-yellow-500/20 text-yellow-500"
-                        }`}
-                      >
+                      <span className="inline-flex items-center gap-2 border border-border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
+                        <span
+                          aria-hidden="true"
+                          className={`block w-[2px] h-3 ${
+                            apt.pagamento === "pago"
+                              ? "bg-[hsl(var(--green-line))]"
+                              : apt.pagamento === "local"
+                              ? "bg-foreground/40"
+                              : "bg-primary"
+                          }`}
+                        />
                         {apt.pagamento === "pago" ? "Pago" : apt.pagamento === "local" ? "No local" : "Pendente"}
                       </span>
                     </td>
                     <td className="py-3 px-4">
-                      <span
-                        className={`px-2 py-1 rounded-full text-xs ${
-                          apt.status === "confirmado"
-                            ? "bg-green-500/20 text-green-500"
-                            : "bg-yellow-500/20 text-yellow-500"
-                        }`}
-                      >
+                      <span className="inline-flex items-center gap-2 border border-border px-2 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
+                        {apt.status === "confirmado" ? (
+                          <span aria-hidden="true" className="block w-[2px] h-3 bg-[hsl(var(--green-line))]" />
+                        ) : (
+                          <span aria-hidden="true" className="flex gap-[3px]">
+                            <span className="block w-[2px] h-3 bg-primary" />
+                            <span className="block w-[2px] h-3 bg-primary" />
+                          </span>
+                        )}
                         {apt.status === "confirmado" ? "Confirmado" : "Pendente"}
                       </span>
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2">
                         {apt.status === "pendente" && (
-                          <button className="p-1.5 rounded-lg bg-green-500/20 text-green-500 hover:bg-green-500/30">
+                          <button className="border border-border p-1.5 text-foreground transition-colors hover:border-[hsl(var(--green-line))] hover:text-[hsl(var(--green-line))]" aria-label="Confirmar agendamento">
                             <Check className="h-4 w-4" />
                           </button>
                         )}
-                        <button className="p-1.5 rounded-lg bg-red-500/20 text-red-500 hover:bg-red-500/30">
+                        <button className="border border-border p-1.5 text-foreground transition-colors hover:border-[hsl(var(--red-line))] hover:text-[hsl(var(--red-line))]" aria-label="Cancelar agendamento">
                           <X className="h-4 w-4" />
                         </button>
                       </div>

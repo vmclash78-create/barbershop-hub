@@ -1,96 +1,84 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { Scissors, CircleDot, Sparkles, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 const services = [
   {
-    icon: Scissors,
     title: "Corte Masculino",
-    description: "Cortes modernos e clássicos com técnicas atualizadas",
+    description: "Cortes modernos e clássicos com técnicas atualizadas. Lavagem e finalização inclusas.",
     price: "R$ 45",
     duration: "30 min",
+    line: "bg-[hsl(var(--cyan-line))]",
   },
   {
-    icon: CircleDot,
     title: "Barba Completa",
-    description: "Modelagem, aparagem e hidratação da barba",
+    description: "Modelagem, aparagem e hidratação da barba, com navalha e toalha quente.",
     price: "R$ 35",
     duration: "25 min",
+    line: "bg-[hsl(var(--green-line))]",
   },
   {
-    icon: Sparkles,
     title: "Combo Completo",
-    description: "Corte + Barba com desconto especial",
+    description: "Corte + barba com desconto especial. A visita completa, sem sair da cadeira.",
     price: "R$ 70",
     duration: "50 min",
+    line: "bg-[hsl(var(--sodium))]",
   },
 ];
 
 export function ServicesPreview() {
   return (
-    <section className="py-20 bg-card/50">
+    <section className="border-t border-border py-24">
       <div className="container mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-primary font-medium text-sm tracking-widest uppercase"
-          >
-            Nossos Serviços
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl mt-4"
-          >
-            O QUE OFERECEMOS
-          </motion.h2>
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="font-display text-4xl font-medium uppercase leading-[1.02] tracking-[0.02em] text-foreground sm:text-5xl">
+            Serviços, com
+            <br />
+            etiqueta<span className="text-primary">.</span>
+          </h2>
+          <p className="max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+            Preço fechado e duração cravada na etiqueta de cada serviço.
+            O que você reserva é o que você paga.
+          </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          {services.map((service, index) => (
-            <motion.div
+        <div className="border-t border-border">
+          {services.map((service) => (
+            <Link
               key={service.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative glass rounded-2xl p-6 hover:border-primary/50 transition-all duration-300"
+              to={`/agendar?servico=${encodeURIComponent(service.title)}`}
+              className="group grid items-center gap-4 border-b border-border py-7 transition-colors hover:bg-card sm:grid-cols-[auto_1fr_auto_auto] sm:gap-8 sm:px-4"
             >
-              {/* Icon */}
-              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                <service.icon className="h-7 w-7 text-primary" />
-              </div>
-
-              {/* Content */}
-              <h3 className="font-display text-2xl mb-2">{service.title}</h3>
-              <p className="text-muted-foreground text-sm mb-4">{service.description}</p>
-
-              {/* Price & Duration */}
-              <div className="flex items-center justify-between">
-                <span className="font-display text-3xl text-gradient-purple">{service.price}</span>
-                <div className="flex items-center gap-1 text-muted-foreground text-sm">
-                  <Clock className="h-4 w-4" />
-                  {service.duration}
-                </div>
-              </div>
-
-              {/* Hover glow effect */}
-              <div className="absolute inset-0 rounded-2xl bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity -z-10 blur-xl" />
-            </motion.div>
+              <span className={`block h-10 w-[3px] ${service.line} opacity-70 transition-opacity group-hover:opacity-100`} aria-hidden="true" />
+              <span>
+                <span className="block font-display text-3xl font-medium uppercase tracking-[0.03em] text-foreground">
+                  {service.title}
+                </span>
+                <span className="mt-1 block max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+                  {service.description}
+                </span>
+              </span>
+              <span className="text-left sm:text-right">
+                <span className="block font-mono text-2xl font-semibold tabular-nums text-foreground">
+                  {service.price}
+                </span>
+                <span className="mt-1 block font-mono text-xs tracking-[0.14em] text-muted-foreground">
+                  {service.duration.toUpperCase()}
+                </span>
+              </span>
+              <span className="hidden h-11 w-11 items-center justify-center border border-border text-muted-foreground transition-colors group-hover:border-primary group-hover:text-primary sm:flex">
+                <ArrowUpRight className="h-5 w-5" />
+              </span>
+            </Link>
           ))}
         </div>
 
-        {/* CTA */}
-        <div className="text-center">
+        <div className="mt-10">
           <Button variant="outline" size="lg" asChild>
-            <Link to="/servicos">Ver Todos os Serviços</Link>
+            <Link to="/servicos" className="flex items-center gap-2">
+              VER TODOS OS SERVIÇOS
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </Button>
         </div>
       </div>

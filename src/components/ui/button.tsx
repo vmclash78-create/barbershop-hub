@@ -5,20 +5,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-medium ring-offset-background transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
+        outline: "border border-foreground/40 bg-transparent text-foreground hover:border-foreground hover:bg-foreground/5 before:absolute before:left-0 before:top-0 before:h-full before:w-[3px] before:bg-primary",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-muted hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "bg-gradient-to-r from-primary to-purple-light text-primary-foreground font-display text-lg tracking-wider uppercase hover:shadow-xl hover:shadow-primary/30 hover:scale-105 transform",
-        gold: "bg-gradient-to-r from-gold to-amber-500 text-gold-foreground font-semibold hover:shadow-lg hover:shadow-gold/30 hover:scale-105 transform",
-        glow: "bg-primary text-primary-foreground glow-purple hover:scale-105 transform",
-        glass: "glass text-foreground hover:bg-card/60 border border-primary/30",
+        hero: "bg-primary text-primary-foreground font-display text-lg font-medium tracking-[0.12em] uppercase hover:bg-primary/90",
+        gold: "bg-primary text-primary-foreground hover:bg-primary/90",
+        glow: "bg-primary text-primary-foreground hover:bg-primary/90",
+        glass: "bg-card text-foreground border border-border hover:border-foreground/50 before:absolute before:left-0 before:top-0 before:h-full before:w-[3px] before:bg-primary",
       },
       size: {
         default: "h-10 px-4 py-2",

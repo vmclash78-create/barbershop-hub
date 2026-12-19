@@ -18,13 +18,6 @@ export default function Sobre() {
         {/* Page Header */}
         <section className="py-16 bg-card/50">
           <div className="container mx-auto text-center">
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-primary font-medium text-sm tracking-widest uppercase"
-            >
-              Nossa História
-            </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -46,8 +39,8 @@ export default function Sobre() {
                 animate={{ opacity: 1, x: 0 }}
                 className="relative"
               >
-                <div className="aspect-[4/5] rounded-2xl glass overflow-hidden">
-                  <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center">
+                <div className="aspect-[4/5] rounded-sm glass overflow-hidden">
+                  <div className="w-full h-full bg-secondary flex items-center justify-center">
                     <div className="text-center">
                       <div className="w-32 h-32 rounded-full bg-primary/20 mx-auto mb-4 flex items-center justify-center">
                         <span className="font-display text-5xl text-primary">JD</span>
@@ -57,7 +50,7 @@ export default function Sobre() {
                   </div>
                 </div>
                 {/* Decorative element */}
-                <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/20 rounded-2xl blur-2xl" />
+                <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/20 rounded-sm blur-2xl" />
               </motion.div>
 
               {/* Text */}
@@ -124,10 +117,10 @@ export default function Sobre() {
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 rounded-sm bg-primary/10 flex items-center justify-center mx-auto mb-4">
                     <stat.icon className="h-8 w-8 text-primary" />
                   </div>
-                  <div className="font-display text-4xl text-gradient-purple mb-1">
+                  <div className="font-display text-4xl text-primary mb-1">
                     {stat.value}
                   </div>
                   <div className="text-sm text-muted-foreground">{stat.label}</div>
@@ -142,19 +135,19 @@ export default function Sobre() {
           <div className="container mx-auto text-center max-w-3xl">
             <h2 className="font-display text-4xl mb-8">NOSSOS VALORES</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="glass rounded-2xl p-6">
+              <div className="glass rounded-sm p-6">
                 <h3 className="font-display text-xl mb-2">QUALIDADE</h3>
                 <p className="text-muted-foreground text-sm">
                   Utilizamos os melhores produtos e técnicas do mercado.
                 </p>
               </div>
-              <div className="glass rounded-2xl p-6">
+              <div className="glass rounded-sm p-6">
                 <h3 className="font-display text-xl mb-2">RESPEITO</h3>
                 <p className="text-muted-foreground text-sm">
                   Cada cliente é único e tratado com atenção especial.
                 </p>
               </div>
-              <div className="glass rounded-2xl p-6">
+              <div className="glass rounded-sm p-6">
                 <h3 className="font-display text-xl mb-2">EXCELÊNCIA</h3>
                 <p className="text-muted-foreground text-sm">
                   Buscamos a perfeição em cada detalhe do atendimento.

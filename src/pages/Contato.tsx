@@ -41,13 +41,6 @@ export default function Contato() {
         {/* Page Header */}
         <section className="py-16 bg-card/50">
           <div className="container mx-auto text-center">
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-primary font-medium text-sm tracking-widest uppercase"
-            >
-              Fale Conosco
-            </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -79,9 +72,9 @@ export default function Contato() {
               >
                 <h2 className="font-display text-3xl mb-8">INFORMAÇÕES</h2>
                 
-                <div className="glass rounded-2xl p-6">
+                <div className="glass rounded-sm p-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-sm bg-primary/10 flex items-center justify-center shrink-0">
                       <Phone className="h-6 w-6 text-primary" />
                     </div>
                     <div>
@@ -93,9 +86,9 @@ export default function Contato() {
                   </div>
                 </div>
 
-                <div className="glass rounded-2xl p-6">
+                <div className="glass rounded-sm p-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-sm bg-primary/10 flex items-center justify-center shrink-0">
                       <Mail className="h-6 w-6 text-primary" />
                     </div>
                     <div>
@@ -107,9 +100,9 @@ export default function Contato() {
                   </div>
                 </div>
 
-                <div className="glass rounded-2xl p-6">
+                <div className="glass rounded-sm p-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-sm bg-primary/10 flex items-center justify-center shrink-0">
                       <MapPin className="h-6 w-6 text-primary" />
                     </div>
                     <div>
@@ -140,7 +133,7 @@ export default function Contato() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
               >
-                <div className="glass rounded-2xl p-8">
+                <div className="glass rounded-sm p-8">
                   <h2 className="font-display text-3xl mb-6">ENVIE UMA MENSAGEM</h2>
                   
                   <form onSubmit={handleSubmit} className="space-y-4">

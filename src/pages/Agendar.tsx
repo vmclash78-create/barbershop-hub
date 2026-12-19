@@ -70,8 +70,8 @@ export default function Agendar() {
       <Header />
       <main className="pt-24 pb-16">
         {/* Page Header */}
-        <section className="py-8 bg-card/50">
-          <div className="container mx-auto text-center">
+        <section className="border-b border-border py-10">
+          <div className="container mx-auto">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -89,18 +89,20 @@ export default function Agendar() {
               {[1, 2, 3, 4].map((s) => (
                 <div key={s} className="flex items-center">
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-display text-lg transition-all ${
-                      step >= s
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-muted-foreground"
+                    className={`flex h-10 w-10 items-center justify-center border font-mono text-base tabular-nums transition-colors ${
+                      step > s
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : step === s
+                        ? "border-primary text-primary [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-5px]"
+                        : "border-border bg-card text-muted-foreground"
                     }`}
                   >
                     {step > s ? <Check className="h-5 w-5" /> : s}
                   </div>
                   {s < 4 && (
                     <div
-                      className={`w-12 sm:w-20 h-1 mx-2 rounded ${
-                        step > s ? "bg-primary" : "bg-muted"
+                      className={`mx-2 h-px w-12 sm:w-20 ${
+                        step > s ? "bg-primary" : "bg-border"
                       }`}
                     />
                   )}
@@ -132,10 +134,10 @@ export default function Agendar() {
                     <button
                       key={service.id}
                       onClick={() => setFormData({ ...formData, servico: service.id })}
-                      className={`glass rounded-xl p-4 text-left transition-all ${
+                      className={`glass p-4 text-left transition-colors ${
                         formData.servico === service.id
-                          ? "border-primary ring-1 ring-primary"
-                          : "hover:border-primary/50"
+                          ? "border-primary [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-5px]"
+                          : "hover:border-foreground/40"
                       }`}
                     >
                       <div className="flex items-start justify-between">
@@ -146,7 +148,7 @@ export default function Agendar() {
                             {service.duration} min
                           </div>
                         </div>
-                        <span className="font-display text-2xl text-gradient-purple">
+                        <span className="font-mono text-xl font-semibold tabular-nums text-foreground">
                           R$ {service.price}
                         </span>
                       </div>
@@ -177,11 +179,11 @@ export default function Agendar() {
                 <h2 className="font-display text-2xl">ESCOLHA DATA E HORÁRIO</h2>
                 
                 {/* Calendar */}
-                <div className="glass rounded-xl p-4">
+                <div className="glass rounded-sm p-4">
                   <div className="flex items-center justify-between mb-4">
                     <button
                       onClick={() => setWeekStart(addDays(weekStart, -7))}
-                      className="p-2 hover:bg-muted rounded-lg transition-colors"
+                      className="p-2 hover:bg-muted rounded-sm transition-colors"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -190,7 +192,7 @@ export default function Agendar() {
                     </span>
                     <button
                       onClick={() => setWeekStart(addDays(weekStart, 7))}
-                      className="p-2 hover:bg-muted rounded-lg transition-colors"
+                      className="p-2 hover:bg-muted rounded-sm transition-colors"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
@@ -207,7 +209,7 @@ export default function Agendar() {
                           key={day.toISOString()}
                           disabled={isDisabled || isSunday}
                           onClick={() => setFormData({ ...formData, data: day, horario: "" })}
-                          className={`p-2 sm:p-3 rounded-lg text-center transition-all ${
+                          className={`p-2 sm:p-3 rounded-sm text-center transition-all ${
                             isSelected
                               ? "bg-primary text-primary-foreground"
                               : isDisabled || isSunday
@@ -215,10 +217,10 @@ export default function Agendar() {
                               : "hover:bg-muted"
                           }`}
                         >
-                          <div className="text-xs text-muted-foreground">
+                          <div className="text-[11px] uppercase tracking-[0.12em] opacity-70">
                             {format(day, "EEE", { locale: ptBR })}
                           </div>
-                          <div className="font-display text-lg">{format(day, "d")}</div>
+                          <div className="font-mono text-lg font-semibold tabular-nums">{format(day, "d")}</div>
                         </button>
                       );
                     })}
@@ -227,24 +229,40 @@ export default function Agendar() {
 
                 {/* Time Slots */}
                 {formData.data && (
-                  <div className="glass rounded-xl p-4">
+                  <div className="glass rounded-sm p-4">
                     <h3 className="font-display text-lg mb-4">
                       HORÁRIOS DISPONÍVEIS - {format(formData.data, "dd/MM", { locale: ptBR })}
                     </h3>
-                    <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                      {timeSlots.map((time) => (
-                        <button
-                          key={time}
-                          onClick={() => setFormData({ ...formData, horario: time })}
-                          className={`p-2 rounded-lg text-sm font-medium transition-all ${
-                            formData.horario === time
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-muted hover:bg-muted/80"
-                          }`}
-                        >
-                          {time}
-                        </button>
-                      ))}
+                    <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+                      {timeSlots.map((time) => {
+                        const selected = formData.horario === time;
+                        return (
+                          <button
+                            key={time}
+                            onClick={() => setFormData({ ...formData, horario: time })}
+                            aria-pressed={selected}
+                            className={`group flex flex-col items-center gap-2 border bg-background px-2 py-3 transition-colors ${
+                              selected
+                                ? "border-primary [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-5px]"
+                                : "border-border hover:border-foreground/50"
+                            }`}
+                          >
+                            <span className="flex h-5 items-end gap-[5px]" aria-hidden="true">
+                              {selected ? (
+                                <>
+                                  <span className="block w-[2px] h-5 bg-primary" />
+                                  <span className="block w-[2px] h-5 bg-primary" />
+                                </>
+                              ) : (
+                                <span className="block w-[2px] h-5 bg-foreground/50 transition-colors group-hover:bg-foreground/80" />
+                              )}
+                            </span>
+                            <span className={`font-mono text-sm tabular-nums ${selected ? "font-bold text-primary" : "font-medium text-foreground"}`}>
+                              {time}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -275,7 +293,7 @@ export default function Agendar() {
               >
                 <h2 className="font-display text-2xl">SEUS DADOS</h2>
                 
-                <div className="glass rounded-xl p-6 space-y-4">
+                <div className="glass rounded-sm p-6 space-y-4">
                   <div>
                     <label className="text-sm font-medium mb-2 block">Nome Completo *</label>
                     <div className="relative">
@@ -321,7 +339,7 @@ export default function Agendar() {
                 </div>
 
                 {/* Summary */}
-                <div className="glass rounded-xl p-6">
+                <div className="glass rounded-sm p-6">
                   <h3 className="font-display text-lg mb-4">RESUMO DO AGENDAMENTO</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
@@ -339,7 +357,7 @@ export default function Agendar() {
                     <div className="section-divider my-3" />
                     <div className="flex justify-between font-medium">
                       <span>Valor:</span>
-                      <span className="text-gradient-purple font-display text-xl">
+                      <span className="font-mono text-xl font-semibold tabular-nums text-foreground">
                         R$ {selectedService?.price}
                       </span>
                     </div>
@@ -369,7 +387,7 @@ export default function Agendar() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="text-center space-y-6"
               >
-                <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center border border-primary bg-primary/10 [outline:1px_dashed_hsl(var(--primary))] [outline-offset:-6px]">
                   <Check className="h-10 w-10 text-primary" />
                 </div>
                 
@@ -378,7 +396,7 @@ export default function Agendar() {
                   Você receberá uma confirmação via WhatsApp em breve.
                 </p>
 
-                <div className="glass rounded-xl p-6 text-left max-w-md mx-auto">
+                <div className="glass rounded-sm p-6 text-left max-w-md mx-auto">
                   <h3 className="font-display text-lg mb-4 text-center">DETALHES</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
@@ -395,7 +413,7 @@ export default function Agendar() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Valor:</span>
-                      <span className="text-gradient-purple font-display text-lg">
+                      <span className="font-mono text-lg font-semibold tabular-nums text-foreground">
                         R$ {selectedService?.price}
                       </span>
                     </div>

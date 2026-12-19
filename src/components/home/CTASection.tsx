@@ -1,50 +1,46 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { Calendar, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 
 export function CTASection() {
   return (
-    <section className="py-20 relative overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-accent/10" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-3xl" />
-      
-      <div className="container mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="glass rounded-3xl p-8 sm:p-12 text-center border border-primary/30"
-        >
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl mb-4">
-            PRONTO PARA UM<br />
-            <span className="text-gradient-purple">NOVO VISUAL?</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-            Agende seu horário agora mesmo e tenha uma experiência única em barbearia premium.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="hero" size="xl" asChild>
-              <Link to="/agendar" className="flex items-center gap-2">
-                <Calendar className="h-5 w-5" />
-                AGENDAR AGORA
-              </Link>
-            </Button>
-            <Button variant="glass" size="xl" asChild>
-              <a 
-                href="https://wa.me/5511999999999" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2"
-              >
-                <MessageCircle className="h-5 w-5" />
-                FALAR NO WHATSAPP
-              </a>
-            </Button>
+    <section className="border-t border-border py-24">
+      <div className="container mx-auto">
+        <div className="relative border border-border bg-card px-6 py-14 sm:px-12">
+          <span className="absolute left-0 top-0 h-full w-[3px] bg-primary" aria-hidden="true" />
+          <div className="flex flex-wrap items-end justify-between gap-10">
+            <div>
+              <h2 className="font-display text-4xl font-medium uppercase leading-[1.02] tracking-[0.02em] text-foreground sm:text-5xl">
+                Pronto para
+                <br />
+                <span className="text-primary">renovar o corte</span>?
+              </h2>
+              <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+                Escolha um horário livre na régua, pague no PIX ou no local
+                e receba a confirmação no WhatsApp.
+              </p>
+            </div>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Button variant="hero" size="xl" asChild>
+                <Link to="/agendar" className="flex items-center gap-3">
+                  Agendar agora
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button variant="outline" size="xl" asChild>
+                <a
+                  href="https://wa.me/5511999999999"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  WHATSAPP
+                </a>
+              </Button>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
